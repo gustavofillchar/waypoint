@@ -263,7 +263,7 @@ export const cities: City[] = [
           "Comprar café da manhã e lanches do dia 25 ainda no dia 24",
           "Thameslink St Pancras → Cricklewood ao chegar (24/12, uns 20 minutos)",
           "Instalar Uber, Bolt e FreeNow para o dia 25 (sem transporte público)",
-          "Comprar o Stansted Express de 26/12 saindo de Tottenham Hale",
+          "Comprar o Stansted Express de 26/12 (Tottenham Hale → Stansted Airport): confirmado, a cada 30 minutos",
           "Fazer o check-in online da Ryanair (FR 1080) e conferir a franquia de bagagem",
         ],
       },
@@ -278,7 +278,7 @@ export const cities: City[] = [
     transit: [
       { mode: "Qui, 24/12 (véspera)", hours: "Encerra mais cedo", note: "Metrô, ônibus e trens fecham antes do normal. A TfL ainda não publicou o horário do último trem: confira no TfL Go no dia." },
       { mode: "Sex, 25/12 (Natal)", hours: "Nada funciona", note: "Sem metrô, ônibus, trem nem barco. Só táxi, Uber/Bolt, Santander Cycles e patinetes." },
-      { mode: "Sáb, 26/12 (Boxing Day)", hours: "Metrô e ônibus em horário de domingo", note: "Começa mais tarde de manhã. Sem Elizabeth line. Stansted Express só de Tottenham Hale, a cada 30 minutos." },
+      { mode: "Sáb, 26/12 (Boxing Day)", hours: "Metrô e ônibus em horário de domingo", note: "Começa mais tarde de manhã. Sem Elizabeth line. Stansted Express confirmado, mas só de Tottenham Hale, a cada 30 minutos." },
       { mode: "Em dias normais", hours: "Metrô ≈ 5h30 à 0h30", note: "Ônibus noturnos (linhas N) rodam a madrugada toda. Night Tube só sexta e sábado, e não vale para estas datas." },
     ],
     transitTips: [
@@ -347,6 +347,7 @@ export const cities: City[] = [
           "Comprar Mosteiro dos Jerónimos (29/12)",
           "Comprar Castelo de São Jorge (30/12)",
           "Reservar o jantar com fado em Alfama (30/12, às 20h)",
+          "Conferir o horário da missa de domingo 27/12 na Igreja de São Domingos (12h)",
         ],
       },
       {
@@ -1174,10 +1175,26 @@ export const days: Day[] = [
       {
         time: "≈ 17h",
         title: "Stansted Express de Tottenham Hale",
-        text: "No Boxing Day o trem só sai de Tottenham Hale, não da Liverpool Street, a cada 30 minutos. Uns 40 minutos até Stansted.",
-        note: "A Elizabeth line não funciona no dia 26. Se algo atrasar, pegue o trem seguinte: chegar a Stansted até as 18h dá folga.",
+        text: "Confirmado pela National Rail: no sábado 26/12 o Stansted Express funciona, mas só entre Tottenham Hale e o aeroporto, a cada 30 minutos. Não sai da Liverpool Street nesse dia (obras na linha). Uns 40 minutos até Stansted.",
+        bullets: [
+          "Pegue qualquer trem entre 16h30 e 17h30. Os horários exatos do dia saem no planejador da National Rail perto da data.",
+          "Ticket: Tottenham Hale → Stansted Airport, comprado antes no site ou app do Stansted Express. O cartão contactless do metrô não vale até Stansted.",
+          "Se o ticket for de Liverpool Street, ele vale no metrô até Tottenham Hale sem pagar a mais.",
+          "Na estação, siga as placas Stansted Express / Greater Anglia. É a mesma estação da linha Victoria.",
+        ],
+        note: "A Elizabeth line não funciona no dia 26 e o metrô roda em horário reduzido. Se algo atrasar, pegue o trem seguinte: chegar a Stansted até as 18h dá folga.",
         links: [
-          { kind: "site", label: "Stansted Express no Natal", href: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-stansted-express/" },
+          {
+            kind: "site",
+            label: "Fonte: aviso de 26/12",
+            href: "https://www.nationalrail.co.uk/engineering-works/stansted-express-london-liverpool-street-and-tottenham-hale-20261226/",
+          },
+          {
+            kind: "site",
+            label: "Fonte: Stansted Express no Natal",
+            href: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-stansted-express/",
+          },
+          { kind: "site", label: "Planejador National Rail", href: "https://www.nationalrail.co.uk/" },
           { kind: "maps", href: maps("London Stansted Airport") },
         ],
       },
@@ -1217,8 +1234,8 @@ export const days: Day[] = [
     dayNumber: 27,
     weekday: "Domingo",
     cities: ["lisbon"],
-    title: "A Baixa iluminada",
-    goal: "Primeiro dia em Lisboa com calma, depois da chegada à meia-noite.",
+    title: "Missa no Rossio e a Baixa iluminada",
+    goal: "Primeiro dia em Lisboa com calma, depois da chegada à meia-noite. Domingo da Sagrada Família: missa ao meio-dia na Igreja de São Domingos.",
     wayThere: {
       route: "Tudo a pé: a manhã é no próprio bairro dos Anjos, e do Intendente até o Rossio são 15 minutos descendo a Rua da Palma.",
       tips: [
@@ -1231,14 +1248,28 @@ export const days: Day[] = [
       {
         time: "10h30",
         title: "Manhã sem pressa nos Anjos",
-        text: "Café e pastel de nata pelo bairro. Do Intendente até o Rossio são uns 15 minutos a pé, ladeira abaixo.",
+        text: "Café e pastel de nata pelo bairro. Às 11h30, desçam a pé até o Rossio: uns 15 minutos pela Rua da Palma.",
         links: [
           { kind: "maps", label: "Rota até o Rossio", href: directions(LISBON_HOTEL_1, "Praça do Rossio, Lisboa") },
           { kind: "site", label: "Metro de Lisboa", href: "https://www.metrolisboa.pt/" },
         ],
       },
       {
-        time: "13h",
+        time: "12h",
+        title: "Missa na Igreja de São Domingos",
+        text: "Missa dominical numa das igrejas mais antigas de Lisboa, colada ao Rossio. Por dentro ainda tem as paredes marcadas pelo incêndio de 1959. Cumpre o preceito do domingo.",
+        bullets: [
+          "Domingo tem missa às 12h e às 18h. A igreja abre uma hora antes.",
+          "Se a manhã atrasar, a das 18h é o plano B, no lugar do pôr do sol.",
+        ],
+        note: "Horário oficial em vigor desde setembro de 2024. Confira no site na semana da viagem, porque no Natal pode mudar.",
+        links: [
+          { kind: "site", label: "Horários das missas", href: "https://igrejasaodomingos.pt/horarios-das-celebracoes/" },
+          { kind: "maps", href: maps("Igreja de São Domingos, Largo de São Domingos, Lisboa") },
+        ],
+      },
+      {
+        time: "13h15",
         title: "Almoço e Rossio",
         text: "Praça do Rossio, Praça da Figueira e um copinho de ginjinha.",
         links: [{ kind: "maps", href: maps("A Ginjinha Sem Rival, Rua das Portas de Santo Antão 7, Lisboa") }],
