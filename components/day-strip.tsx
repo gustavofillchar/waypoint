@@ -117,7 +117,11 @@ export function DayStrip({ groups, checklistIds }: { groups: StripGroup[]; check
             <TicketIcon className="size-5 text-mist" />
             <span className="hidden md:inline">Trajetos</span>
           </a>
-          <a href="#checklist" className={shortcut} aria-label={`Checklist${doneCount === null ? "" : `: ${doneCount} de ${checklistIds.length} feitos`}`}>
+          <a
+            href="#checklist"
+            className={shortcut}
+            aria-label={`Checklist${doneCount === null ? "" : `: ${doneCount} de ${checklistIds.length} feitos`}`}
+          >
             <ChecklistIcon className="size-5 text-brazil" />
             <span className="hidden md:inline">Checklist</span>
             <span className="font-mono text-xs text-mist tabular-nums">

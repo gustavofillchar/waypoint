@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { CheckIcon, CopyIcon } from "./icons";
 
-export function CopyButton({ text, className }: { text: string; className?: string }) {
+export function CopyButton({ text, className, iconOnly }: { text: string; className?: string; iconOnly?: boolean }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<number | undefined>(undefined);
 
@@ -19,9 +19,15 @@ export function CopyButton({ text, className }: { text: string; className?: stri
   }
 
   return (
-    <button type="button" onClick={copy} className={className} aria-live="polite">
+    <button
+      type="button"
+      onClick={copy}
+      className={className}
+      aria-live="polite"
+      title={iconOnly ? "Copiar endereço" : undefined}
+    >
       {copied ? <CheckIcon className="size-4" /> : <CopyIcon className="size-4" />}
-      {copied ? "Endereço copiado" : "Copiar endereço"}
+      <span className={iconOnly ? "sr-only" : undefined}>{copied ? "Endereço copiado" : "Copiar endereço"}</span>
     </button>
   );
 }

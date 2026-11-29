@@ -32,6 +32,7 @@ export type Day = {
   cities: CityId[];
   title: string;
   goal?: string;
+  wayThere?: WayBack;
   stops: Stop[];
   wayBack?: WayBack;
   tip?: string;
@@ -49,6 +50,12 @@ export type Stay = {
   checkOut: string;
 };
 
+export type TransitHours = {
+  mode: string;
+  hours: string;
+  note?: string;
+};
+
 export type City = {
   id: Exclude<CityId, "brazil">;
   name: string;
@@ -63,6 +70,8 @@ export type City = {
   highlightsTitle: string;
   checklist: ChecklistGroup[];
   closingNotes: string[];
+  transit: TransitHours[];
+  transitTips: string[];
 };
 
 export type Leg = {
@@ -72,6 +81,8 @@ export type Leg = {
   from: { code: string; place: string; time: string };
   to: { code: string; place: string; time: string };
   carrier: string;
+  operator: "airfrance" | "eurostar" | "ryanair";
+  number?: string;
   details: string[];
   cities: [CityId, CityId];
 };
@@ -79,14 +90,13 @@ export type Leg = {
 export const maps = (query: string) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 
-const directions = (origin: string, destination: string, mode: "transit" | "driving" = "transit") =>
+const directions = (origin: string, destination: string, mode: "transit" | "driving" | "walking" = "transit") =>
   `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=${mode}`;
 
 export const trip = {
-  title: "Eurotrip de Natal",
+  title: "Roteiro Europa 2026",
   year: 2026,
   period: "18 a 31 de dezembro de 2026",
-  travelers: ["Gustavo Lima", "Mylena Lima", "Paloma Ribeiro"],
   departureISO: "2026-12-18T20:40:00-03:00",
   route: ["GRU", "CDG", "STP", "LIS", "CDG", "GRU"],
 };
@@ -156,16 +166,31 @@ export const cities: City[] = [
           "Instalar o app Île-de-France Mobilités e comprar os tickets do aeroporto (ônibus 9517 + metrô)",
           "Planejar rotas de metrô e RER a partir de Saint-Denis",
           "Confirmar com o anfitrião (HostnFly) o check-in às 14h em 19/12",
-          "Conferir na véspera o RER D das 6h de 24/12 (Saint-Denis → Gare du Nord)",
+          "Conferir na véspera o RER D das 5h29 e 5h50 de 24/12 (Saint-Denis → Gare du Nord) e se há obras ou greve",
           "Deixar malas e documentos prontos antes de sair para a Disney (23/12)",
+          "Combinar com o anfitrião como deixar as chaves na saída às 5h05 de 24/12",
+          "Carregar no celular (ou no Navigo Easy) 3 tickets de metrô/RER para a manhã de 24/12",
         ],
       },
     ],
     closingNotes: [
       "Disney e Versalhes ocupam o dia inteiro: nada de pub nessas noites.",
       "O dia 20 é o mais corrido. Se a Primark esticar, pule o terraço do Arco e vá direto para a Champs-Élysées.",
-      "A Disney ficou na véspera do Eurostar: volte direto do parque, porque a saída do dia 24 é às 5h45.",
+      "A Disney ficou na véspera do Eurostar: volte direto do parque, porque a saída do dia 24 é às 5h05.",
       "Horários de inverno, feiras e decorações de 2026 devem ser confirmados nos sites oficiais.",
+    ],
+    transit: [
+      { mode: "Metrô", hours: "5h30 à 1h15", note: "Sextas, sábados e vésperas de feriado: até 2h15. É o horário do último trem no fim da linha; nas estações do meio ele passa antes." },
+      { mode: "RER (A, B, C, D)", hours: "≈ 5h à 0h30–1h", note: "Varia por ramal. Confira o último trem no app." },
+      { mode: "Ônibus da cidade", hours: "≈ 6h30 às 20h30–0h30", note: "Cada linha tem um horário. À noite, prefira o metrô." },
+      { mode: "Noctilien (ônibus noturno)", hours: "≈ 0h30 às 5h30", note: "Linhas N, com o mesmo ticket. Cobrem os buracos da madrugada." },
+      { mode: "Ônibus 9517 (aeroporto)", hours: "≈ 5h20 à 0h30" },
+    ],
+    transitTips: [
+      "Sábado 19/12: metrô até 2h15. Domingo 20 a quarta 23: até 1h15.",
+      "Para voltar a Saint-Denis sem susto, saia do centro até meia-noite: a linha 13 tem baldeação e o último trem passa antes da 1h15 nas estações do centro.",
+      "Disney (23/12): saia do parque até umas 23h. O RER A até Châtelet leva 40 minutos, e ainda faltam a linha 14 e a 13.",
+      "Dia 24: o RER D de Saint-Denis já tem trem às 5h29 (e às 5h50). O metrô só começa por volta das 5h30, por isso o plano principal é o RER.",
     ],
   },
   {
@@ -179,12 +204,12 @@ export const cities: City[] = [
       {
         name: "The Windmill Hotel · Quarto Família",
         address: "57 Cricklewood Broadway, Londres, NW2 3JX, Reino Unido",
-        checkIn: "Qui, 24/12 · das 15h às 22h",
+        checkIn: "Qui, 24/12 · chegada às 10h (padrão: 15h)",
         checkOut: "Sáb, 26/12 · até 11h",
       },
     ],
     intro:
-      "Três dias de Londres no auge das festas. Véspera de Natal entre mercados, Natal a pé por Westminster (sem metrô!) e Boxing Day em Covent Garden antes do voo noturno para Lisboa.",
+      "Três dias de Londres no auge das festas. Véspera de Natal entre mercados, London Eye e luzes; Natal com missa, parques e Westminster com a cidade vazia; e Boxing Day em Notting Hill, Winter Wonderland e liquidações antes do voo noturno para Lisboa.",
     dayIds: ["2026-12-24", "2026-12-25", "2026-12-26"],
     highlightsTitle: "Mercados de Natal no caminho",
     highlights: [
@@ -207,10 +232,10 @@ export const cities: City[] = [
         href: "https://www.coventgarden.london/",
       },
       {
-        name: "Leicester Square",
+        name: "Hyde Park Winter Wonderland",
         when: "Sáb, 26/12",
-        detail: "Feira pequena, boa para as últimas lembranças.",
-        href: maps("Leicester Square, London"),
+        detail: "Parque de diversões, patinação e feira. Fecha no Natal e reabre às 10h no dia 26.",
+        href: "https://hydeparkwinterwonderland.com/",
       },
     ],
     checklist: [
@@ -218,34 +243,48 @@ export const cities: City[] = [
         title: "Entrada no Reino Unido",
         items: [
           "Solicitar a ETA (autorização eletrônica) do Reino Unido para os três",
-          "Eurostar 9009 às 7h32: estar na Gare du Nord às 6h32 (portões fecham às 7h02)",
+          "Eurostar 9009 às 7h32: chegar na Gare du Nord por volta das 5h45, quase 2h antes (portões fecham às 7h02)",
         ],
       },
       {
         title: "Reservas e ingressos",
         items: [
-          "Organizar guarda-volumes para as malas no dia 24 (check-in só a partir das 15h)",
-          "Avisar o Windmill que o check-in será depois das 17h (a recepção fecha às 17h)",
-          "Confirmar horário do Borough Market em 24/12",
-          "Reservar o almoço de Natal (25/12)",
-          "Reservar guarda-volumes perto da Liverpool Street para 26/12",
+          "Pedir ao Windmill check-in antecipado às 10h de 24/12 (£21) ou, no mínimo, guardar as malas",
+          "Comprar a London Eye para 24/12 às 15h30 (pôr do sol)",
+          "Reservar o almoço de Natal (25/12) perto de Westminster",
+          "Confirmar o horário da missa de Natal na Westminster Cathedral (25/12)",
+          "Comprar a entrada da Winter Wonderland para 26/12 às 10h",
+          "Reservar guarda-volumes perto de Marble Arch para 26/12 (Stasher ou Bounce)",
         ],
       },
       {
-        title: "Transporte",
+        title: "Comida e transporte",
         items: [
-          "Planejar trajeto St Pancras → Cricklewood",
-          "Planejar a ida e a volta do dia 25 sem transporte público (a pé ou Santander Cycles)",
-          "Comprar o Stansted Express de 26/12 e conferir os horários do Boxing Day",
+          "Comprar café da manhã e lanches do dia 25 ainda no dia 24",
+          "Thameslink St Pancras → Cricklewood ao chegar (24/12, uns 20 minutos)",
+          "Instalar Uber, Bolt e FreeNow para o dia 25 (sem transporte público)",
+          "Comprar o Stansted Express de 26/12 saindo de Tottenham Hale",
           "Fazer o check-in online da Ryanair (FR 1080) e conferir a franquia de bagagem",
         ],
       },
     ],
     closingNotes: [
-      "25/12 não tem metrô, trem nem ônibus. A ida e a volta são a pé ou de bicicleta.",
+      "Na véspera de Natal o transporte fecha mais cedo. No dia 25 não há metrô, trem nem ônibus: a ida e a volta do centro são de Uber, Bolt ou FreeNow.",
+      "No dia 26 o Stansted Express só sai de Tottenham Hale, e a Elizabeth line não funciona.",
       "British Museum e Natural History Museum fecham de 24 a 26/12.",
       "Londres está 1h atrás de Paris. Ajuste o relógio ao desembarcar do Eurostar.",
       "Na Ryanair, passaporte brasileiro precisa passar no balcão de check-in para conferir os documentos antes da segurança, mesmo com o cartão de embarque no celular.",
+    ],
+    transit: [
+      { mode: "Qui, 24/12 (véspera)", hours: "Encerra mais cedo", note: "Metrô, ônibus e trens fecham antes do normal. A TfL ainda não publicou o horário do último trem: confira no TfL Go no dia." },
+      { mode: "Sex, 25/12 (Natal)", hours: "Nada funciona", note: "Sem metrô, ônibus, trem nem barco. Só táxi, Uber/Bolt, Santander Cycles e patinetes." },
+      { mode: "Sáb, 26/12 (Boxing Day)", hours: "Metrô e ônibus em horário de domingo", note: "Começa mais tarde de manhã. Sem Elizabeth line. Stansted Express só de Tottenham Hale, a cada 30 minutos." },
+      { mode: "Em dias normais", hours: "Metrô ≈ 5h30 à 0h30", note: "Ônibus noturnos (linhas N) rodam a madrugada toda. Night Tube só sexta e sábado, e não vale para estas datas." },
+    ],
+    transitTips: [
+      "Na véspera de Natal, planeje estar a caminho do hotel até umas 21h.",
+      "O Thameslink (St Pancras ↔ Cricklewood) também encerra cedo no dia 24. À noite, a volta é Jubilee line + ônibus 16 ou 32.",
+      "No Boxing Day o metrô abre mais tarde que o normal. O ônibus 16, que vai até Marble Arch, é a opção mais segura para a manhã.",
     ],
   },
   {
@@ -343,6 +382,17 @@ export const cities: City[] = [
       "O metrô fecha à 1h e só abre às 6h30. Na madrugada de 31/12 o transfer já está reservado.",
       "São duas hospedagens: a O Elétrico, perto do Intendente, até 28/12, e o apartamento ao lado do Estádio da Luz até o fim. A estação Colégio Militar/Luz (linha azul) fica a uns 8 minutos a pé.",
     ],
+    transit: [
+      { mode: "Metrô", hours: "6h30 à 1h, todos os dias", note: "Inclusive fins de semana e feriados. Quem entra na estação até 1h tem garantia de chegar a qualquer estação da linha." },
+      { mode: "Trem de Cascais (Belém)", hours: "≈ 5h30 à 1h30", note: "Sai do Cais do Sodré." },
+      { mode: "Elétricos (28, 15E)", hours: "Começo da manhã até a noite", note: "Param bem antes do metrô. À noite, prefira o metrô." },
+      { mode: "Ônibus da madrugada (Carris)", hours: "Meia-noite às 6h", note: "Rede da Madrugada: poucas linhas e intervalos longos. Confira no app Carris." },
+    ],
+    transitTips: [
+      "Para voltar a Benfica (28 a 30/12), entre no metrô até 1h. A estação Colégio Militar/Luz fica na linha azul, sem baldeação desde a Baixa-Chiado ou o Terreiro do Paço.",
+      "Chegada em 26/12: o pouso é às 23h45 e o metrô fecha à 1h. Se a imigração demorar, a volta é de aplicativo.",
+      "Alguns acessos secundários de estação fecham às 21h30. Se a porta estiver fechada, procure a outra saída.",
+    ],
   },
 ];
 
@@ -353,8 +403,9 @@ export const legs: Leg[] = [
     mode: "flight",
     from: { code: "GRU", place: "São Paulo · Guarulhos", time: "20:40" },
     to: { code: "CDG", place: "Paris · Charles de Gaulle", time: "11:50" },
-    carrier: "Voo noturno",
-    details: ["Chegada no sábado, 19/12", "Paris está 4h à frente de Brasília"],
+    carrier: "Air France",
+    operator: "airfrance",
+    details: ["Voo noturno, chegada no sábado 19/12", "Paris está 4h à frente de Brasília"],
     cities: ["brazil", "paris"],
   },
   {
@@ -363,8 +414,10 @@ export const legs: Leg[] = [
     mode: "train",
     from: { code: "PNO", place: "Paris · Gare du Nord", time: "07:32" },
     to: { code: "STP", place: "Londres · St Pancras", time: "09:00" },
-    carrier: "Eurostar 9009",
-    details: ["Estar no embarque às 6h32. Portões fecham às 7h02", "Imigração britânica é feita ainda em Paris"],
+    carrier: "Eurostar",
+    operator: "eurostar",
+    number: "9009",
+    details: ["Chegar na Gare du Nord por volta das 5h45. Portões fecham às 7h02", "Imigração britânica é feita ainda em Paris"],
     cities: ["paris", "london"],
   },
   {
@@ -373,7 +426,9 @@ export const legs: Leg[] = [
     mode: "flight",
     from: { code: "STN", place: "Londres · Stansted", time: "20:55" },
     to: { code: "LIS", place: "Lisboa · Humberto Delgado", time: "23:45" },
-    carrier: "Ryanair FR 1080",
+    carrier: "Ryanair",
+    operator: "ryanair",
+    number: "FR 1080",
     details: ["2h50 de voo, mesmo fuso", "Documentos conferidos no balcão antes da segurança"],
     cities: ["london", "lisbon"],
   },
@@ -383,8 +438,9 @@ export const legs: Leg[] = [
     mode: "flight",
     from: { code: "LIS", place: "Lisboa", time: "05:30" },
     to: { code: "GRU", place: "Volta ao Brasil", time: "via CDG" },
-    carrier: "Conexão em Paris",
-    details: ["Transfer busca entre 1h05 e 1h35", "Saída do Espaço Schengen é na conexão em Paris"],
+    carrier: "Air France",
+    operator: "airfrance",
+    details: ["Conexão em Paris (CDG)", "Transfer busca entre 1h05 e 1h35", "Saída do Espaço Schengen é na conexão em Paris"],
     cities: ["lisbon", "brazil"],
   },
 ];
@@ -424,6 +480,12 @@ export const days: Day[] = [
     cities: ["paris"],
     title: "Chegada, Torre Eiffel e feira de Natal",
     goal: "Primeiro contato com Paris sem exagerar depois da viagem.",
+    wayThere: {
+      route: "Do aeroporto: CDGVAL (grátis) até Terminal 3 – Roissypôle, ônibus 9517 até Saint-Denis Pleyel e metrô 13 uma estação até Saint-Denis – Porte de Paris. Os detalhes estão nas paradas abaixo.",
+      tips: [
+        "Total de uns 4,60 € por pessoa: 1 ticket Bus-Tram e 1 ticket Metrô-Trem-RER, comprados no app Île-de-France Mobilités.",
+      ],
+    },
     stops: [
       {
         time: "11h50",
@@ -497,6 +559,16 @@ export const days: Day[] = [
     cities: ["paris"],
     title: "Missa no Sacré-Cœur, Primark e Champs-Élysées",
     goal: "Domingo começando em Montmartre com a missa das 11h e terminando na Champs-Élysées iluminada.",
+    wayThere: {
+      route: "Saída às 8h50. 4 minutos a pé até Saint-Denis – Porte de Paris, linha 13 até Place de Clichy e linha 2 (direção Nation) até Anvers, 3 estações depois. Uns 35 minutos.",
+      tips: [
+        "Na linha 13, sentido centro, a direção é Châtillon – Montrouge.",
+        "De Anvers, 5 minutos a pé pela Rue de Steinkerque até o pé da colina. Suba pelo funicular, que aceita o mesmo ticket do metrô, ou pelas escadarias.",
+        "Alternativa sem troca: ficar na linha 13 até Guy Môquet e subir uns 20 minutos a pé pela Rue Caulaincourt até a Place du Tertre.",
+        "Um ticket Metrô-Trem-RER (2,55 €) cobre o trajeto inteiro, com a troca.",
+      ],
+      link: { kind: "maps", label: "Rota até Montmartre", href: directions(PARIS_HOTEL, "Place du Tertre, Paris") },
+    },
     stops: [
       {
         time: "9h30",
@@ -565,6 +637,14 @@ export const days: Day[] = [
     cities: ["paris"],
     title: "Louvre, Medalha Milagrosa e Notre-Dame",
     goal: "A pirâmide do Louvre por fora, a Capela da Medalha Milagrosa, a catedral e Paris decorada para o Natal.",
+    wayThere: {
+      route: "Saída às 8h50. Linha 13 até Champs-Élysées – Clemenceau e troca para a linha 1 (direção Château de Vincennes) até Palais Royal – Musée du Louvre, 3 estações depois. Uns 35 minutos. A saída da estação já dá no Palais-Royal.",
+      tips: [
+        "Na linha 13, sentido centro, a direção é Châtillon – Montrouge.",
+        "Na linha 1 não precisa se preocupar com ramal: todos os trens passam no Louvre.",
+      ],
+      link: { kind: "maps", label: "Rota até o Palais-Royal", href: directions(PARIS_HOTEL, "Jardin du Palais-Royal, Paris") },
+    },
     stops: [
       {
         time: "9h30",
@@ -645,14 +725,20 @@ export const days: Day[] = [
     cities: ["paris"],
     title: "Palácio de Versalhes completo",
     goal: "Palácio, jardins, Grand e Petit Trianon e o Hameau de la Reine.",
+    wayThere: {
+      route: "Saída às 7h30. Linha 13 até Invalides (uns 25 minutos) e troca para o RER C até Versailles Château – Rive Gauche, a última estação (uns 40 minutos). De lá, 10 minutos a pé até o palácio. Conte 1h15.",
+      tips: [
+        "Na linha 13, sentido centro, a direção é Châtillon – Montrouge.",
+        "No RER C, confira no painel se o trem vai para Versailles Château – Rive Gauche. Alguns trens da mesma plataforma seguem para Saint-Quentin-en-Yvelines.",
+        "Desde 2025 o mesmo ticket de 2,55 € vale até Versalhes.",
+      ],
+      link: { kind: "maps", label: "Rota até Versalhes", href: directions(PARIS_HOTEL, "Château de Versailles") },
+    },
     stops: [
       {
         time: "7h30",
         title: "Trem até Versailles Château–Rive Gauche",
-        text: "Troca para o RER C no centro e mais 10 a 15 minutos a pé até a entrada. Conte 1h a 1h15 de Saint-Denis.",
-        links: [
-          { kind: "maps", label: "Rota até Versalhes", href: directions(PARIS_HOTEL, "Château de Versailles") },
-        ],
+        text: "Linha 13 e RER C. O trajeto completo está em \"Saindo da hospedagem\".",
       },
       {
         time: "9h",
@@ -695,14 +781,20 @@ export const days: Day[] = [
     cities: ["paris"],
     title: "Disneyland Paris",
     goal: "O castelo da Bela Adormecida com decoração de Natal, do primeiro ao último show.",
+    wayThere: {
+      route: "Saída às 7h. Linha 13 até Saint-Lazare, linha 14 até Châtelet (3 estações) e RER A até Marne-la-Vallée – Chessy, a última estação do ramal (uns 40 minutos). A estação fica na porta do parque. Conte 1h20.",
+      tips: [
+        "Na linha 13, sentido centro, a direção é Châtillon – Montrouge.",
+        "No RER A, pegue o trem para Marne-la-Vallée – Chessy. O ramal de Boissy-Saint-Léger vai para outro lado.",
+        "O ticket de 2,55 € vale até a Disney. Compre a volta também, para não pegar fila na saída do show.",
+      ],
+      link: { kind: "maps", label: "Rota até a Disney", href: directions(PARIS_HOTEL, "Marne-la-Vallée Chessy") },
+    },
     stops: [
       {
         time: "7h",
         title: "Café e saída cedo",
-        text: "Troca para o RER A no centro e segue até Marne-la-Vallée–Chessy. Conte 1h15 a 1h30 de Saint-Denis.",
-        links: [
-          { kind: "maps", label: "Rota até a Disney", href: directions(PARIS_HOTEL, "Marne-la-Vallée Chessy") },
-        ],
+        text: "Linha 13, linha 14 e RER A até a porta do parque. O trajeto completo está em \"Saindo da hospedagem\".",
       },
       {
         time: "Abertura",
@@ -737,11 +829,11 @@ export const days: Day[] = [
       tips: [
         "Na linha 13, pegue sempre a direção Saint-Denis – Université. A outra ponta (Les Courtilles) vai para Asnières e não passa em Saint-Denis.",
         "Depois do show de encerramento a estação lota. Esperar 15 minutos no parque ajuda a pegar um trem mais vazio.",
-        "Confira no app o horário do último RER A antes do show. Amanhã a saída é às 5h45.",
+        "Confira no app o horário do último RER A antes do show. Amanhã a saída é às 5h05.",
       ],
       link: { kind: "maps", label: "Rota de transporte", href: directions("Marne-la-Vallée Chessy", PARIS_HOTEL) },
     },
-    tip: "Amanhã a saída é às 5h45 para o Eurostar. Malas fechadas e passaportes separados antes de ir para a Disney. Nada de pub hoje.",
+    tip: "Amanhã o despertador toca às 4h20 e a saída é às 5h05 para o Eurostar. Malas fechadas, passaportes separados e tickets carregados no celular antes de ir para a Disney. Nada de pub hoje.",
   },
   {
     id: "2026-12-24",
@@ -751,14 +843,53 @@ export const days: Day[] = [
     cities: ["paris", "london"],
     title: "Eurostar e véspera de Natal em Londres",
     goal: "Mercados e lugares históricos antes de tudo fechar cedo na véspera.",
+    wayThere: {
+      route: "Saída às 5h05. Cerca de 1 km a pé (12 a 15 minutos com mala) até a Gare de Saint-Denis, RER D das 5h29 até a Gare du Nord (2 paradas, uns 7 minutos) e chegada no Eurostar por volta das 5h45: quase 2 horas antes do trem.",
+      tips: [
+        "A estação certa é a Gare de Saint-Denis (RER D), não a de metrô Porte de Paris, que fica do lado da hospedagem mas só abre às 5h30.",
+        "Na plataforma, qualquer RER D sentido Paris serve: todos param em Stade de France e depois na Gare du Nord.",
+        "Se perder o das 5h29, o próximo é às 5h50 e chega lá por volta das 6h05, ainda 1h30 antes.",
+        "Ticket: o mesmo ticket metrô/RER (um por pessoa). Carregue no app na véspera para não pegar fila em máquina às 5h.",
+      ],
+      link: { kind: "maps", label: "A pé até a Gare de Saint-Denis", href: directions(PARIS_HOTEL, "Gare de Saint-Denis, 93200 Saint-Denis", "walking") },
+    },
     stops: [
       {
-        time: "5h45",
-        title: "Saída de Saint-Denis",
-        text: "15 minutos a pé até a Gare de Saint-Denis e RER D até a Gare du Nord (uma parada, uns 6 minutos). Estar no embarque do Eurostar às 6h32: os portões fecham às 7h02. Controle de passaporte britânico ainda em Paris.",
-        note: "Na véspera, confira no app os trens das 6h: obras e greves podem mudar o RER D.",
+        time: "4h20",
+        title: "Acordar",
+        text: "Café rápido, última conferência no quarto e chaves deixadas como combinado com o anfitrião.",
+        bullets: [
+          "Passaportes, ETA aprovada e QR codes do Eurostar à mão (fora da mala).",
+          "No app Île-de-France Mobilités, confira se o RER D das 5h29 está confirmado. Obras noturnas às vezes trocam o trem por ônibus.",
+        ],
+      },
+      {
+        time: "5h05",
+        title: "Saída a pé até a Gare de Saint-Denis",
+        text: "Cerca de 1 km, 12 a 15 minutos arrastando mala. Ainda é noite: andem juntos e pela rua principal, com celular e passaportes guardados.",
         links: [
-          { kind: "maps", label: "Gare du Nord", href: maps("Gare du Nord Eurostar, Paris") },
+          { kind: "maps", label: "Rota a pé", href: directions(PARIS_HOTEL, "Gare de Saint-Denis, 93200 Saint-Denis", "walking") },
+        ],
+      },
+      {
+        time: "5h29",
+        title: "RER D até a Gare du Nord",
+        text: "Plataforma sentido Paris (Gare de Lyon / Melun / Malesherbes, qualquer um). Duas paradas: Stade de France – Saint-Denis e Gare du Nord. Chegada por volta das 5h36.",
+        note: "Trem seguinte: 5h50, chegando por volta das 5h57. Os horários são do quadro normal de dia útil: confirme no app na véspera.",
+      },
+      {
+        time: "5h45",
+        title: "Terminal do Eurostar",
+        text: "O RER chega no subsolo. Suba até o saguão principal e siga as placas Londres / Eurostar até as escadas rolantes do 1º andar (Hall 1). O saguão da estação abre às 4h30, então dá para esperar ali se o controle ainda não tiver aberto.",
+        bullets: [
+          "Ordem lá em cima: QR code na catraca, raio-x das malas, polícia francesa e depois a imigração britânica.",
+          "Os portões fecham às 7h02. Depois disso não embarca.",
+          "Plano B se o RER D falhar: metrô 13 na Porte de Paris (3 minutos a pé, primeiro trem por volta das 5h35) até Place de Clichy, linha 2 até La Chapelle e 5 minutos a pé até a Gare du Nord. Conte uns 45 minutos.",
+          "Plano C: ônibus noturno N44 no ponto Porte de Paris, sentido Gare de l'Est, desce em La Fayette – Magenta – Gare du Nord. Roda até umas 5h30.",
+          "Último recurso, só se tudo falhar: carro de aplicativo, uns 20 minutos.",
+        ],
+        links: [
+          { kind: "maps", label: "Gare du Nord · Eurostar", href: maps("Gare du Nord Eurostar, Paris") },
           { kind: "site", label: "Eurostar", href: "https://www.eurostar.com/" },
         ],
       },
@@ -767,74 +898,110 @@ export const days: Day[] = [
         title: "Eurostar 9009 Paris → Londres",
         text: "Chegada em St Pancras às 9h (horário de Londres, 1h a menos).",
         bullets: [
-          "Mylena e Gustavo: vagão 13, assentos 33 e 34.",
-          "Paloma: vagão 12, assento 71 (reserva separada).",
+          "Reserva de 2 pessoas: vagão 13, assentos 33 e 34.",
+          "Reserva separada: vagão 12, assento 71.",
         ],
       },
       {
+        time: "9h20",
+        title: "Thameslink até Cricklewood",
+        text: "Direto de St Pancras International até Cricklewood, sem baldeação: uns 20 minutos. A plataforma do Thameslink fica no subsolo da própria estação. Da estação Cricklewood até o hotel são 5 minutos a pé.",
+        bullets: [
+          "Paga com o cartão contactless ou o celular na catraca, um por pessoa.",
+          "Os trens passam a cada 15 minutos, mais ou menos. Confira o próximo no app TfL Go.",
+        ],
+        links: [
+          { kind: "maps", label: "St Pancras → hotel", href: directions("London St Pancras International", LONDON_HOTEL) },
+        ],
+      },
+      {
+        time: "10h",
+        title: "Check-in no The Windmill Hotel",
+        text: "Chegar quando a recepção abre, às 10h, deixar as malas e sair só com o necessário.",
+        note: "O check-in normal é às 15h. O hotel oferece check-in antecipado por £21: peça com antecedência para já pegar o quarto e a chave. Senão, deixe as malas guardadas e pegue a chave antes das 17h, quando a recepção fecha.",
+        links: [{ kind: "maps", href: maps(LONDON_HOTEL) }],
+      },
+      {
         time: "10h30",
-        title: "Borough Market",
-        text: "Barracas de comida, queijos e doces. Almoço antecipado por aqui.",
-        note: "Na véspera de Natal funciona das 8h às 15h e fecha de 25 a 27/12.",
+        title: "Thameslink até London Bridge",
+        text: "De Cricklewood até London Bridge, direto, em uns 35 minutos. O Borough Market fica do lado da estação.",
+        links: [
+          { kind: "maps", label: "Hotel → Borough Market", href: directions(LONDON_HOTEL, "Borough Market, London") },
+        ],
+      },
+      {
+        time: "11h",
+        title: "Borough Market e Southwark Cathedral",
+        text: "Barracas de comida, queijos e doces, com almoço antecipado por aqui. A Southwark Cathedral, do lado do mercado, tem entrada livre.",
+        note: "Na véspera de Natal o mercado funciona das 8h às 15h e fecha de 25 a 27/12.",
         links: [
           { kind: "site", href: "https://boroughmarket.org.uk/" },
           { kind: "maps", href: maps("Borough Market, London") },
         ],
       },
       {
-        time: "12h15",
-        title: "St Dunstan in the East",
-        text: "Jardim entre as ruínas de uma igreja gótica. Parada gratuita de 30 minutos.",
-        links: [{ kind: "maps", href: maps("St Dunstan in the East Church Garden, London") }],
-      },
-      {
-        time: "13h",
-        title: "Leadenhall Market",
-        text: "Mercado vitoriano coberto, com teto ornamentado e decoração festiva.",
+        time: "12h45",
+        title: "St Dunstan in the East e Leadenhall Market",
+        text: "O jardim entre as ruínas de uma igreja gótica e o mercado vitoriano coberto, com teto ornamentado e decoração de Natal. Os dois ficam a 10 minutos a pé um do outro.",
         links: [
-          { kind: "site", href: "https://leadenhallmarket.co.uk/" },
-          { kind: "maps", href: maps("Leadenhall Market, London") },
+          { kind: "maps", label: "St Dunstan", href: maps("St Dunstan in the East Church Garden, London") },
+          { kind: "maps", label: "Leadenhall", href: maps("Leadenhall Market, London") },
         ],
       },
       {
         time: "14h",
-        title: "Tower Bridge",
-        text: "Caminhada pela ponte e vista da Tower of London.",
+        title: "Tower Bridge e Torre de Londres",
+        text: "Caminhada pela ponte e a Torre de Londres por fora. Depois, metrô de Tower Hill até Westminster (District/Circle line, uns 15 minutos).",
         links: [
           { kind: "site", href: "https://www.towerbridge.org.uk/" },
           { kind: "maps", href: maps("Tower Bridge, London") },
         ],
       },
       {
-        time: "16h",
+        time: "15h30",
+        title: "London Eye no pôr do sol",
+        text: "Volta de 30 minutos na roda-gigante, pegando o pôr do sol das 15h55 e a cidade acendendo.",
+        note: "Abre na véspera com horário reduzido. Comprar o ingresso com horário marcado antes.",
+        links: [
+          { kind: "tickets", href: "https://www.londoneye.com/" },
+          { kind: "maps", href: maps("London Eye") },
+        ],
+      },
+      {
+        time: "16h30",
         title: "Southbank Centre Winter Market",
-        text: "Feira de Natal à beira do Tâmisa, com bebidas quentes e lembranças.",
+        text: "Feira de Natal à beira do Tâmisa, do lado da London Eye, com bebidas quentes e lembranças.",
         links: [
           { kind: "site", href: "https://www.southbankcentre.co.uk/" },
           { kind: "maps", href: maps("Southbank Centre Winter Market, London") },
         ],
       },
       {
-        time: "18h30",
-        title: "London Eye iluminada e check-in",
-        text: "Vista de fora e retorno para Cricklewood. Check-in no The Windmill Hotel até as 22h.",
-        note: "A recepção funciona das 10h às 17h: avise o hotel antes que vocês chegam à noite.",
+        time: "17h30",
+        title: "Caminhada das luzes de Natal",
+        text: "Westminster Bridge, Trafalgar Square com a árvore norueguesa, Covent Garden, Carnaby Street e Regent Street. Uns 3 km a pé, todos iluminados.",
+        note: "As lojas fecham cedo na véspera, mas as luzes ficam acesas.",
         links: [
-          { kind: "site", href: "https://www.londoneye.com/" },
-          { kind: "maps", label: "Rota até a hospedagem", href: directions("London Eye", LONDON_HOTEL) },
+          { kind: "maps", label: "Trafalgar Square", href: maps("Trafalgar Square, London") },
+          { kind: "maps", label: "Carnaby", href: maps("Carnaby Street, London") },
         ],
+      },
+      {
+        time: "19h30",
+        title: "Jantar no Soho",
+        text: "Perto da Regent Street ou de Covent Garden. Reserve ou chegue cedo: muitos lugares fecham antes do normal.",
       },
     ],
     wayBack: {
-      route: "Da London Eye: atravesse a Westminster Bridge até a estação Westminster, pegue a Jubilee line até Kilburn (uns 15 minutos) e o ônibus 16 ou 32 pela Kilburn High Road até Cricklewood Broadway.",
+      route: "Da Oxford Circus: Bakerloo line até Baker Street e troca para a Jubilee line até Kilburn. Depois, ônibus 16 ou 32 pela Kilburn High Road até Cricklewood Broadway. Uns 45 minutos.",
       tips: [
-        "Na véspera de Natal metrô, trem e ônibus encerram mais cedo que o normal. Confira no app TfL Go o último horário antes de sair.",
+        "Na véspera de Natal metrô, trem e ônibus encerram mais cedo que o normal. Confira no app TfL Go o último horário e esteja a caminho até umas 21h.",
         "Não precisa de bilhete: passe o mesmo cartão contactless (ou o celular) na entrada. Cada pessoa usa o seu, e o gasto do dia tem teto.",
         "Plano B: Thameslink de St Pancras ou Farringdon até Cricklewood, a 5 minutos a pé do hotel.",
       ],
-      link: { kind: "maps", label: "Rota de transporte", href: directions("London Eye", LONDON_HOTEL) },
+      link: { kind: "maps", label: "Rota de transporte", href: directions("Oxford Circus, London", LONDON_HOTEL) },
     },
-    tip: "Se o Eurostar atrasar, encurte Tower Bridge. Borough Market e Southbank são prioridade.",
+    tip: "Antes de voltar, compre o café da manhã e lanches para o dia 25: o hotel não serve refeições e os mercados fecham cedo hoje e não abrem no Natal.",
   },
   {
     id: "2026-12-25",
@@ -842,56 +1009,92 @@ export const days: Day[] = [
     dayNumber: 25,
     weekday: "Sexta-feira",
     cities: ["london"],
-    title: "Natal em Westminster",
-    goal: "Clima natalino ao ar livre, sem depender de atrações abertas ou de metrô.",
+    title: "Natal no centro de Londres",
+    goal: "A corrida de natação no Hyde Park, a missa de Natal, Westminster e as luzes, com a cidade vazia.",
+    wayThere: {
+      route: "Sem transporte público no Natal. Uber, Bolt ou FreeNow do hotel até o Hyde Park, uns 20 a 25 minutos (£20 a £35 o carro).",
+      tips: [
+        "Peça o carro com 15 minutos de folga: há menos motoristas no dia 25.",
+      ],
+      link: { kind: "maps", label: "Rota até o Hyde Park", href: directions(LONDON_HOTEL, "Serpentine, Hyde Park, London", "driving") },
+    },
     stops: [
       {
+        time: "8h30",
+        title: "Uber ou Bolt até o Hyde Park",
+        text: "Sem transporte público no Natal: um carro para os três, uns 20 a 25 minutos. Conte £20 a £35 com a tarifa dinâmica.",
+        note: "Compare Uber, Bolt e FreeNow na hora. Peça o carro com uns 15 minutos de folga: tem menos motoristas hoje.",
+      },
+      {
+        time: "9h",
+        title: "Peter Pan Cup no Serpentine",
+        text: "A corrida de natação de Natal no lago do Hyde Park, que acontece desde 1864. Só os sócios do clube nadam, mas qualquer um assiste da margem, de graça.",
+        links: [{ kind: "maps", href: maps("Serpentine Swimming Club, Hyde Park, London") }],
+      },
+      {
         time: "10h",
-        title: "Buckingham Palace",
-        text: "Fachada e portões. Sem troca da guarda no dia de Natal.",
+        title: "Hyde Park, Green Park e Buckingham Palace",
+        text: "Caminhada pelos parques até o palácio. Fachada e portões, sem troca da guarda no Natal.",
         links: [
-          { kind: "site", href: "https://www.rct.uk/visit/buckingham-palace" },
+          { kind: "site", href: "https://www.royalparks.org.uk/" },
           { kind: "maps", href: maps("Buckingham Palace, London") },
         ],
       },
       {
         time: "11h",
         title: "St James's Park",
-        text: "O lago, as pontes e os prédios históricos ao fundo.",
-        links: [
-          { kind: "site", href: "https://www.royalparks.org.uk/" },
-          { kind: "maps", href: maps("St James's Park, London") },
-        ],
+        text: "O lago, as pontes e os prédios históricos ao fundo. Da ponte do lago, a vista do palácio.",
+        links: [{ kind: "maps", href: maps("St James's Park, London") }],
       },
       {
         time: "12h",
-        title: "Big Ben e Westminster",
-        text: "Parlamento, Westminster Bridge e a vista do Tâmisa.",
-        links: [{ kind: "maps", href: maps("Big Ben, London") }],
+        title: "Missa de Natal na Westminster Cathedral",
+        text: "A catedral católica de Londres, a 10 minutos a pé do palácio. Missa de Natal com coro, que cumpre o preceito do dia.",
+        note: "Nos anos anteriores houve missas às 8h, 10h e 12h. Confira o horário de 2026 no site e chegue uns 20 minutos antes.",
+        links: [
+          { kind: "site", href: "https://westminstercathedral.org.uk/" },
+          { kind: "maps", href: maps("Westminster Cathedral, London") },
+        ],
       },
       {
-        time: "13h",
+        time: "13h30",
         title: "Almoço de Natal reservado",
         text: "Um Christmas roast tradicional: carne assada, batatas, legumes e molho.",
-        note: "Reservar com antecedência. Não deixe para o dia.",
+        note: "Reservar com antecedência, de preferência perto de Westminster. Não deixe para o dia.",
       },
       {
         time: "15h",
-        title: "Trafalgar Square",
-        text: "A árvore de Natal norueguesa, se ainda houver disposição.",
-        optional: true,
-        links: [{ kind: "maps", href: maps("Trafalgar Square, London") }],
+        title: "Big Ben, Westminster Abbey e Westminster Bridge",
+        text: "Parlamento e abadia por fora e o pôr do sol das 15h55 sobre o Tâmisa, da ponte.",
+        links: [{ kind: "maps", href: maps("Big Ben, London") }],
+      },
+      {
+        time: "16h30",
+        title: "Trafalgar Square e as luzes",
+        text: "A árvore de Natal norueguesa e depois Covent Garden, Regent Street e Carnaby, que continuam iluminadas no Natal. Tudo a pé.",
+        links: [
+          { kind: "maps", label: "Trafalgar Square", href: maps("Trafalgar Square, London") },
+          { kind: "maps", label: "Covent Garden", href: maps("Covent Garden, London") },
+        ],
+      },
+      {
+        time: "18h30",
+        title: "Jantar em Chinatown",
+        text: "Os restaurantes chineses da Gerrard Street abrem normalmente no Natal: é a tradição de quem fica em Londres.",
+        note: "Pode ter fila. Chegar cedo ajuda.",
+        links: [{ kind: "maps", href: maps("Gerrard Street, Chinatown, London") }],
       },
     ],
     wayBack: {
-      route: "No dia de Natal não há metrô, trem nem ônibus em Londres. De Westminster até Cricklewood são uns 9 km: só a pé (cerca de 2h), de bicicleta ou de carro.",
+      route: "Não há metrô, trem nem ônibus no Natal. A volta de Chinatown até o hotel é de Uber, Bolt ou FreeNow: uns 25 minutos e £25 a £45 o carro, com a tarifa dinâmica da noite.",
       tips: [
-        "As bicicletas Santander Cycles costumam funcionar no dia 25. Dá para pedalar até a região de Marble Arch / Edgware Road, mas o resto do caminho não tem estações.",
-        "Se for voltar a pé, saia ainda com luz: o sol se põe por volta das 16h.",
+        "A volta é a hora mais cara e mais disputada. Se der, peça o carro antes das 20h.",
+        "Ida e volta somam mais ou menos £60 a £100 para os três, uns £20 a £35 por pessoa.",
+        "As bicicletas Santander Cycles também funcionam no Natal, mas não há estações perto de Cricklewood.",
       ],
-      link: { kind: "maps", label: "Rota de transporte", href: directions("Westminster, London", LONDON_HOTEL) },
+      link: { kind: "maps", label: "Rota até o hotel", href: directions("Chinatown, London", LONDON_HOTEL, "driving") },
     },
-    tip: "Hoje não há metrô, trem nem ônibus. De Cricklewood a Westminster são uns 9 km: vá a pé ou de Santander Cycles, com calçado confortável.",
+    tip: "Hoje tudo fecha: museus, mercados, London Eye e Winter Wonderland. O programa é ao ar livre, com a cidade vazia e iluminada.",
   },
   {
     id: "2026-12-26",
@@ -899,46 +1102,82 @@ export const days: Day[] = [
     dayNumber: 26,
     weekday: "Sábado",
     cities: ["london", "lisbon"],
-    title: "Covent Garden e voo para Lisboa",
-    goal: "Check-out cedo, malas guardadas perto do trem do aeroporto e o centro de Londres até o fim da tarde.",
+    title: "Notting Hill, Winter Wonderland e voo para Lisboa",
+    goal: "Malas guardadas cedo, as casas coloridas, a Winter Wonderland e as liquidações do Boxing Day antes do voo noturno.",
+    wayThere: {
+      route: "Saída às 7h30. O ônibus 16 para na Cricklewood Broadway, na frente do hotel, e vai direto até Marble Arch, em uns 35 minutos. Dá para levar as malas.",
+      tips: [
+        "O ônibus aceita o mesmo cartão contactless ou o celular. Não aceita dinheiro.",
+        "No Boxing Day o metrô e os ônibus funcionam com horário reduzido, mas funcionam.",
+      ],
+      link: { kind: "maps", label: "Rota até Marble Arch", href: directions(LONDON_HOTEL, "Marble Arch, London") },
+    },
     stops: [
       {
-        time: "9h30",
-        title: "Check-out e malas",
-        text: "Saída do The Windmill até as 11h. Malas no guarda-volumes perto da Liverpool Street, de onde sai o Stansted Express.",
+        time: "7h30",
+        title: "Check-out e ônibus 16",
+        text: "Deixar a chave na caixa de express check-out do hotel, já que a recepção só abre às 10h. O ônibus 16 para na Cricklewood Broadway e vai direto até Marble Arch, em uns 35 minutos.",
         links: [
-          { kind: "maps", label: "Rota até Liverpool Street", href: directions(LONDON_HOTEL, "London Liverpool Street Station") },
+          { kind: "maps", label: "Hotel → Marble Arch", href: directions(LONDON_HOTEL, "Marble Arch, London") },
         ],
       },
       {
-        time: "11h30",
-        title: "Covent Garden",
-        text: "Mercado coberto, árvore de Natal e uma pausa para café ou sobremesa.",
+        time: "8h15",
+        title: "Malas no guarda-volumes",
+        text: "Num guarda-volumes perto de Marble Arch, reservado antes pelo Stasher ou pelo Bounce.",
+        note: "Confira se o lugar escolhido abre cedo no Boxing Day.",
+      },
+      {
+        time: "8h30",
+        title: "Notting Hill e Portobello Road",
+        text: "Central line de Marble Arch até Notting Hill Gate (3 estações). As casas coloridas da Lancaster Road e da Portobello Road antes de encher.",
+        note: "É Boxing Day: nem todas as barracas e lojas vão abrir.",
+        links: [
+          { kind: "maps", label: "Portobello Road", href: maps("Portobello Road, Notting Hill, London") },
+          { kind: "maps", label: "Lancaster Road", href: maps("Lancaster Road, Notting Hill, London") },
+        ],
+      },
+      {
+        time: "10h",
+        title: "Hyde Park Winter Wonderland",
+        text: "Atravessando os Kensington Gardens a pé (uns 25 minutos). Roda-gigante, patinação, brinquedos e feira. Abre às 10h no dia 26.",
+        note: "A entrada exige ingresso com horário, mesmo gratuito. Compre antes.",
+        links: [
+          { kind: "tickets", href: "https://hydeparkwinterwonderland.com/" },
+          { kind: "maps", href: maps("Hyde Park Winter Wonderland, London") },
+        ],
+      },
+      { time: "12h30", title: "Almoço na Winter Wonderland ou em Marylebone" },
+      {
+        time: "13h30",
+        title: "Liquidações do Boxing Day",
+        text: "Oxford Street, Regent Street e Carnaby no primeiro dia de liquidação. Lota, então foque nas lojas que interessam.",
+        links: [{ kind: "maps", href: maps("Oxford Street, London") }],
+      },
+      {
+        time: "15h",
+        title: "Covent Garden e Leicester Square",
+        text: "O mercado coberto, a árvore de Natal e a feira da Leicester Square para as últimas lembranças.",
         links: [
           { kind: "site", href: "https://www.coventgarden.london/" },
           { kind: "maps", href: maps("Covent Garden Market, London") },
         ],
       },
-      { time: "12h30", title: "Almoço em Covent Garden" },
-      {
-        time: "13h30",
-        title: "Leicester Square Christmas Market",
-        text: "Feira menor, ótima para lembranças.",
-        links: [{ kind: "maps", href: maps("Leicester Square, London") }],
-      },
-      {
-        time: "14h30",
-        title: "Trafalgar Square",
-        text: "Se não deu no dia 25. Senão, um café pelo centro.",
-        links: [{ kind: "maps", href: maps("Trafalgar Square, London") }],
-      },
       {
         time: "16h",
-        title: "Malas e Stansted Express",
-        text: "Retirar as malas e pegar o trem na Liverpool Street. São uns 50 minutos até Stansted.",
-        note: "Boxing Day tem horário reduzido. Confira os trens do dia e chegue a Stansted até as 18h.",
+        title: "Malas e linha Victoria",
+        text: "Buscar as malas em Marble Arch, Central line até Oxford Circus e linha Victoria até Tottenham Hale (uns 15 minutos).",
         links: [
-          { kind: "site", label: "Stansted Express", href: "https://www.stanstedexpress.com/" },
+          { kind: "maps", label: "Marble Arch → Tottenham Hale", href: directions("Marble Arch, London", "Tottenham Hale station, London") },
+        ],
+      },
+      {
+        time: "≈ 17h",
+        title: "Stansted Express de Tottenham Hale",
+        text: "No Boxing Day o trem só sai de Tottenham Hale, não da Liverpool Street, a cada 30 minutos. Uns 40 minutos até Stansted.",
+        note: "A Elizabeth line não funciona no dia 26. Se algo atrasar, pegue o trem seguinte: chegar a Stansted até as 18h dá folga.",
+        links: [
+          { kind: "site", label: "Stansted Express no Natal", href: "https://www.nationalrail.co.uk/travel-information/bank-holiday-information-stansted-express/" },
           { kind: "maps", href: maps("London Stansted Airport") },
         ],
       },
@@ -970,7 +1209,7 @@ export const days: Day[] = [
       ],
       link: { kind: "maps", label: "Rota de transporte", href: directions("Aeroporto Humberto Delgado, Lisboa", LISBON_HOTEL_1) },
     },
-    tip: "Notting Hill saiu do roteiro para caber o voo. Se o Stansted Express estiver com poucos horários, saia mais cedo da Trafalgar Square.",
+    tip: "Se a Winter Wonderland estiver muito cheia, troque por mais tempo em Notting Hill e saia mais cedo para Tottenham Hale.",
   },
   {
     id: "2026-12-27",
@@ -980,6 +1219,14 @@ export const days: Day[] = [
     cities: ["lisbon"],
     title: "A Baixa iluminada",
     goal: "Primeiro dia em Lisboa com calma, depois da chegada à meia-noite.",
+    wayThere: {
+      route: "Tudo a pé: a manhã é no próprio bairro dos Anjos, e do Intendente até o Rossio são 15 minutos descendo a Rua da Palma.",
+      tips: [
+        "Para voltar ou cortar caminho, a estação Intendente (linha verde) fica a 2 minutos da guesthouse.",
+        "O cartão Navegante comprado no aeroporto serve para metrô, ônibus e elétricos.",
+      ],
+      link: { kind: "maps", label: "Rota até o Rossio", href: directions(LISBON_HOTEL_1, "Praça do Rossio, Lisboa") },
+    },
     stops: [
       {
         time: "10h30",
@@ -1044,6 +1291,14 @@ export const days: Day[] = [
     cities: ["lisbon"],
     title: "Fátima, Batalha, Nazaré e Óbidos",
     goal: "Bate e volta de 10 horas com a Vision Tours: o santuário, o mosteiro, as ondas gigantes e a vila medieval. À noite, troca de hospedagem.",
+    wayThere: {
+      route: "Saída às 6h45, a pé: 15 minutos descendo da Rua dos Anjos até a Praça dos Restauradores, pela Rua da Palma e a Praça da Figueira.",
+      tips: [
+        "O metrô só abre às 6h30 e não compensa para esse trecho curto.",
+        "Se estiver chovendo, Intendente → Baixa-Chiado (linha verde) e troca para a azul até Restauradores, uma estação.",
+      ],
+      link: { kind: "maps", label: "Rota até os Restauradores", href: directions(LISBON_HOTEL_1, "Praça dos Restauradores 24, 1250-096 Lisboa") },
+    },
     stops: [
       {
         time: "6h45",
@@ -1135,6 +1390,15 @@ export const days: Day[] = [
     cities: ["lisbon"],
     title: "Belém e o Tejo",
     goal: "A Lisboa dos descobrimentos e o pastel de nata original, terminando no Cais do Sodré.",
+    wayThere: {
+      route: "Saída às 8h40. 8 minutos a pé até Colégio Militar/Luz, linha azul até Baixa-Chiado e linha verde uma estação até Cais do Sodré. Ali, trem da linha de Cascais até Belém (uns 7 minutos) e 10 minutos a pé até os Jerónimos. Conte 50 minutos.",
+      tips: [
+        "Na linha de Cascais, confira no painel se o trem para em Belém: os rápidos pulam algumas estações. Os que vão até Oeiras param em todas.",
+        "O cartão Navegante em modo Zapping vale no metrô e no trem.",
+        "Alternativa mais turística: elétrico 15E da Praça da Figueira até Belém, mais lento e lotado.",
+      ],
+      link: { kind: "maps", label: "Rota até os Jerónimos", href: directions(LISBON_HOTEL_2, "Mosteiro dos Jerónimos, Lisboa") },
+    },
     stops: [
       {
         time: "9h30",
@@ -1195,12 +1459,11 @@ export const days: Day[] = [
     wayBack: {
       route: "Do Time Out Market: estação Cais do Sodré, linha verde até Baixa-Chiado e troca para a linha azul (direção Reboleira) até Colégio Militar/Luz. Uns 30 minutos, mais 8 a pé.",
       tips: [
-        "De manhã, para Belém: linha azul até Baixa-Chiado e, da Praça da Figueira, o elétrico 15E.",
         "Da LX Factory até o Cais do Sodré, o elétrico 15E ou o trem de Alcântara-Mar fazem o caminho em 10 minutos.",
       ],
       link: { kind: "maps", label: "Rota de transporte", href: directions("Time Out Market Lisboa", LISBON_HOTEL_2) },
     },
-    tip: "Metrô (linha azul) de Colégio Militar/Luz até a Baixa-Chiado e elétrico 15E da Praça da Figueira até Belém. Vá cedo: depois das 11h os Jerónimos lotam.",
+    tip: "Vá cedo: depois das 11h os Jerónimos lotam.",
   },
   {
     id: "2026-12-30",
@@ -1210,11 +1473,19 @@ export const days: Day[] = [
     cities: ["lisbon"],
     title: "Alfama, castelo e réveillon antecipado",
     goal: "A Lisboa antiga de manhã e o último jantar da viagem ao som do fado.",
+    wayThere: {
+      route: "Saída às 7h50. 8 minutos a pé até Colégio Militar/Luz, linha azul até Baixa-Chiado e linha verde (direção Telheiras) até Martim Moniz, 2 estações depois. O elétrico 28 sai da própria praça. Uns 35 minutos.",
+      tips: [
+        "Pegue o elétrico 28 no ponto final do Martim Moniz: é o único jeito de ir sentado.",
+        "O elétrico aceita o cartão Navegante. Pagar a bordo sai bem mais caro.",
+      ],
+      link: { kind: "maps", label: "Rota até o Martim Moniz", href: directions(LISBON_HOTEL_2, "Martim Moniz, Lisboa") },
+    },
     stops: [
       {
         time: "8h30",
         title: "Elétrico 28",
-        text: "Linha azul até Restauradores e 10 minutos a pé até o Martim Moniz. Embarque cedo, antes da fila, e desça perto do castelo.",
+        text: "Embarque no ponto final do Martim Moniz, antes da fila, e desça perto do castelo.",
         links: [
           { kind: "site", label: "Carris", href: "https://www.carris.pt/" },
           { kind: "maps", href: maps("Martim Moniz elétrico 28, Lisboa") },
@@ -1287,6 +1558,9 @@ export const days: Day[] = [
     cities: ["lisbon", "brazil"],
     title: "Volta para casa, a tempo da virada",
     goal: "Madrugada em Lisboa, conexão em Paris e o réveillon no Brasil.",
+    wayThere: {
+      route: "Transfer privativo reservado: o motorista busca na porta do prédio entre 1h05 e 1h35.",
+    },
     stops: [
       {
         time: "1h05",

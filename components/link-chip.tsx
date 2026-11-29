@@ -16,10 +16,10 @@ export function LinkChip({ link }: { link: TripLink }) {
       href={link.href}
       target="_blank"
       rel="noopener noreferrer"
-      className={`inline-flex min-h-9 items-center gap-1.5 rounded-full px-3.5 text-sm font-medium transition-colors duration-150 pointer-coarse:min-h-11 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${
+      className={`inline-flex min-h-8 items-center gap-1.5 rounded-full px-3 text-[0.8125rem] font-medium transition-[filter,background-color] duration-150 pointer-coarse:min-h-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--accent) ${
         isTickets
           ? "bg-(--accent) text-white hover:brightness-115"
-          : "border border-line bg-white text-ink hover:border-(--accent) hover:text-(--accent)"
+          : "bg-(--accent-soft) text-(--accent) hover:brightness-95"
       }`}
     >
       <Icon className="size-3.5" />

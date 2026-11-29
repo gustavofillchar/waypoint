@@ -20,9 +20,15 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eurotrip de Natal · Paris, Londres e Lisboa",
+  title: "Roteiro Europa 2026 · Paris, Londres e Lisboa",
   description:
-    "Roteiro de Gustavo Lima, Mylena Lima e Paloma Ribeiro: Natal em Paris, pré-réveillon em Londres e despedida do ano em Lisboa, de 18 a 31 de dezembro de 2026.",
+    "Roteiro de viagem: Natal em Paris, pré-réveillon em Londres e despedida do ano em Lisboa.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: { index: false, follow: false, noimageindex: true },
+  },
 };
 
 export const viewport: Viewport = {
