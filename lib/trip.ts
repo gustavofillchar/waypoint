@@ -35,6 +35,13 @@ export type ChecklistGroup = {
   items: string[];
 };
 
+export type Stay = {
+  name: string;
+  address: string;
+  checkIn: string;
+  checkOut: string;
+};
+
 export type City = {
   id: Exclude<CityId, "brazil">;
   name: string;
@@ -42,8 +49,7 @@ export type City = {
   flag: string;
   tagline: string;
   period: string;
-  address: string;
-  addressShort: string;
+  stays: Stay[];
   intro: string;
   dayIds: string[];
   highlights: { name: string; when: string; detail: string; href: string }[];
@@ -78,9 +84,10 @@ export const trip = {
   route: ["GRU", "CDG", "STP", "LIS", "CDG", "GRU"],
 };
 
-const PARIS_HOTEL = "28bis Avenue Corentin Cariou, 75019 Paris, França";
+const PARIS_HOTEL = "11 Rue Lorget, 93200 Saint-Denis, França";
 const LONDON_HOTEL = "57 Cricklewood Broadway, London NW2 3JX, Reino Unido";
-const LISBON_HOTEL = "Rua Pinheiro Chagas 37, 1050-175 Lisboa, Portugal";
+const LISBON_HOTEL_1 = "Rua dos Anjos 12, 1150-037 Lisboa, Portugal";
+const LISBON_HOTEL_2 = "Rua Natércia Freire 2, 1500-910 Lisboa, Portugal";
 
 export const cities: City[] = [
   {
@@ -90,8 +97,14 @@ export const cities: City[] = [
     flag: "🇫🇷",
     tagline: "Natal encantado 🎄",
     period: "19 a 24/12",
-    address: "28bis Avenue Corentin Cariou, 19º arrondissement, 75019 Paris, França",
-    addressShort: "28bis Av. Corentin Cariou · 19º",
+    stays: [
+      {
+        name: "Airbnb · Appartement paisible à deux pas de Paris",
+        address: "11 Rue Lorget, 93200 Saint-Denis, França",
+        checkIn: "Sáb, 19/12 · a partir das 16h",
+        checkOut: "Qui, 24/12 · até 11h",
+      },
+    ],
     intro:
       "Cinco dias de Paris vestida para o Natal: Torre Eiffel iluminada, o castelo da Disney, o Louvre, Versalhes inteiro e um último dia corrido entre Montmartre, Champs-Élysées e Primark.",
     dayIds: ["2026-12-18", "2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23"],
@@ -133,8 +146,9 @@ export const cities: City[] = [
       {
         title: "Transporte e hospedagem",
         items: [
-          "Planejar rotas de metrô e RER a partir do hotel",
-          "Confirmar check-in e regras de saída do hotel",
+          "Planejar rotas de metrô e RER a partir de Saint-Denis",
+          "Combinar com o anfitrião (HostnFly) o check-in das 16h em 19/12",
+          "Ver onde deixar as malas entre o pouso e o check-in",
           "Reservar táxi para a madrugada de 24/12 (Gare du Nord)",
           "Deixar malas e documentos prontos na noite de 23/12",
         ],
@@ -152,11 +166,17 @@ export const cities: City[] = [
     localName: "London",
     flag: "🇬🇧",
     tagline: "Pré-réveillon 🤩",
-    period: "24 a 27/12",
-    address: "57 Cricklewood Broadway, Londres, NW2 3JX, Reino Unido",
-    addressShort: "57 Cricklewood Broadway · NW2",
+    period: "24 a 26/12",
+    stays: [
+      {
+        name: "The Windmill Hotel · Quarto Família",
+        address: "57 Cricklewood Broadway, Londres, NW2 3JX, Reino Unido",
+        checkIn: "Qui, 24/12 · das 15h às 22h",
+        checkOut: "Sáb, 26/12 · até 11h",
+      },
+    ],
     intro:
-      "Três dias de Londres no auge das festas. Véspera de Natal entre mercados, Natal a pé por Westminster (sem metrô!) e Boxing Day em Notting Hill e Covent Garden.",
+      "Três dias de Londres no auge das festas. Véspera de Natal entre mercados, Natal a pé por Westminster (sem metrô!) e Boxing Day em Covent Garden antes do voo noturno para Lisboa.",
     dayIds: ["2026-12-24", "2026-12-25", "2026-12-26"],
     highlightsTitle: "Mercados de Natal no caminho",
     highlights: [
@@ -179,10 +199,10 @@ export const cities: City[] = [
         href: "https://www.coventgarden.london/",
       },
       {
-        name: "Hyde Park Winter Wonderland",
-        when: "Sáb, 26/12 · opcional",
-        detail: "Parque de diversões, patinação e feira. Exige ingresso.",
-        href: "https://hydeparkwinterwonderland.com/",
+        name: "Leicester Square",
+        when: "Sáb, 26/12",
+        detail: "Feira pequena, boa para as últimas lembranças.",
+        href: maps("Leicester Square, London"),
       },
     ],
     checklist: [
@@ -190,17 +210,17 @@ export const cities: City[] = [
         title: "Entrada no Reino Unido",
         items: [
           "Solicitar a ETA (autorização eletrônica) do Reino Unido para os três",
-          "Confirmar horário do Eurostar e chegar 90 min antes na Gare du Nord",
+          "Eurostar 9009 às 7h32: estar na Gare du Nord às 6h32 (portões fecham às 7h02)",
         ],
       },
       {
         title: "Reservas e ingressos",
         items: [
-          "Organizar guarda-volumes ou deixar malas na hospedagem no dia 24",
+          "Organizar guarda-volumes para as malas no dia 24 (check-in só a partir das 15h)",
+          "Avisar o Windmill que o check-in será depois das 17h (a recepção fecha às 17h)",
           "Confirmar horário do Borough Market em 24/12",
           "Reservar o almoço de Natal (25/12)",
-          "Ver funcionamento de Portobello Road no Boxing Day",
-          "Decidir sobre o Winter Wonderland e comprar ingresso",
+          "Reservar guarda-volumes perto da Liverpool Street para 26/12",
         ],
       },
       {
@@ -208,7 +228,8 @@ export const cities: City[] = [
         items: [
           "Planejar trajeto St Pancras → Cricklewood",
           "Reservar táxi/aplicativo para ir e voltar no dia 25 (sem metrô)",
-          "Confirmar aeroporto de saída e reservar táxi para a madrugada de 27/12",
+          "Comprar o Stansted Express de 26/12 e conferir os horários do Boxing Day",
+          "Fazer o check-in online da Ryanair (FR 1080) e conferir a franquia de bagagem",
         ],
       },
     ],
@@ -216,6 +237,7 @@ export const cities: City[] = [
       "25/12 não tem metrô nem ônibus. Planeje táxi ou aplicativo nos dois sentidos.",
       "British Museum e Natural History Museum fecham de 24 a 26/12.",
       "Londres está 1h atrás de Paris. Ajuste o relógio ao desembarcar do Eurostar.",
+      "Na Ryanair, passaporte brasileiro precisa passar no balcão de check-in para conferir os documentos antes da segurança, mesmo com o cartão de embarque no celular.",
     ],
   },
   {
@@ -224,9 +246,21 @@ export const cities: City[] = [
     localName: "Lisboa",
     flag: "🇵🇹",
     tagline: "Réveillon 🥂",
-    period: "27 a 31/12",
-    address: "Rua Pinheiro Chagas, 37 - 1º, Avenidas Novas, 1050-175 Lisboa, Portugal",
-    addressShort: "R. Pinheiro Chagas 37 · Avenidas Novas",
+    period: "26 a 31/12",
+    stays: [
+      {
+        name: "O Elétrico Guesthouse · Quarto triplo",
+        address: "Rua dos Anjos 12, 1º Dto, 1150-037 Lisboa, Portugal",
+        checkIn: "Sáb, 26/12 · chegada perto da meia-noite",
+        checkOut: "Seg, 28/12 · até 11h",
+      },
+      {
+        name: "Ola Lisbon Benfica · Apartamento",
+        address: "Rua Natércia Freire 2, 1A, São Domingos de Benfica, 1500-910 Lisboa, Portugal",
+        checkIn: "Seg, 28/12 · a partir das 15h",
+        checkOut: "Qui, 31/12 · até 12h",
+      },
+    ],
     intro:
       "A despedida do ano entre azulejos, miradouros e pastéis de nata. Um bate e volta a Fátima, Batalha, Nazaré e Óbidos, um dia em Belém, Alfama ao som do fado e um brinde antecipado antes do voo de volta.",
     dayIds: ["2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31"],
@@ -272,8 +306,18 @@ export const cities: City[] = [
         title: "Transporte",
         items: [
           "Carregar o cartão Navegante (metrô e elétrico)",
+          "Táxi ou aplicativo do aeroporto até a Rua dos Anjos na chegada (26/12, 23h45)",
           "Testar o trajeto até a Praça dos Restauradores na véspera do passeio",
           "Reservar táxi para as 3h15 de 31/12 (aeroporto)",
+        ],
+      },
+      {
+        title: "Hospedagens",
+        items: [
+          "O Elétrico: fazer o registro online e avisar a chegada perto da meia-noite (até 72h antes)",
+          "O Elétrico: combinar a guarda das malas em 28/12 e como retirá-las depois das 18h",
+          "Ola Lisbon: avisar a chegada por volta das 19h30 de 28/12",
+          "Separar euros para a taxa municipal das duas hospedagens",
         ],
       },
       {
@@ -289,6 +333,7 @@ export const cities: City[] = [
       "Segunda-feira é dia de folga em muitos museus de Lisboa (Jerónimos, Torre de Belém, Azulejo). Por isso o passeio a Fátima no dia 28 caiu bem.",
       "Lisboa é toda em ladeiras e pedra portuguesa: tênis com boa sola, principalmente com chuva.",
       "O metrô fecha à 1h e só abre às 6h30. Na madrugada de 31/12, só táxi ou aplicativo.",
+      "São duas hospedagens: a O Elétrico, perto do Intendente, até 28/12, e o apartamento ao lado do Estádio da Luz até o fim. A estação Colégio Militar/Luz (linha azul) fica do lado.",
     ],
   },
 ];
@@ -308,20 +353,20 @@ export const legs: Leg[] = [
     id: "par-lon",
     date: "Qui, 24/12",
     mode: "train",
-    from: { code: "PNO", place: "Paris · Gare du Nord", time: "07:30" },
-    to: { code: "STP", place: "Londres · St Pancras", time: "≈ 09:00" },
-    carrier: "Eurostar",
-    details: ["Saída do hotel às 5h", "Imigração britânica é feita ainda em Paris"],
+    from: { code: "PNO", place: "Paris · Gare du Nord", time: "07:32" },
+    to: { code: "STP", place: "Londres · St Pancras", time: "09:00" },
+    carrier: "Eurostar 9009",
+    details: ["Estar no embarque às 6h32. Portões fecham às 7h02", "Imigração britânica é feita ainda em Paris"],
     cities: ["paris", "london"],
   },
   {
     id: "lon-lis",
-    date: "Dom, 27/12",
+    date: "Sáb, 26/12",
     mode: "flight",
-    from: { code: "LON", place: "Londres", time: "07:00" },
-    to: { code: "LIS", place: "Lisboa · Humberto Delgado", time: "≈ 09:45" },
-    carrier: "Voo matinal",
-    details: ["Confirmar o aeroporto de Londres", "Londres e Lisboa têm o mesmo fuso"],
+    from: { code: "STN", place: "Londres · Stansted", time: "20:55" },
+    to: { code: "LIS", place: "Lisboa · Humberto Delgado", time: "23:45" },
+    carrier: "Ryanair FR 1080",
+    details: ["2h50 de voo, mesmo fuso", "Documentos conferidos no balcão antes da segurança"],
     cities: ["london", "lisbon"],
   },
   {
@@ -375,18 +420,24 @@ export const days: Day[] = [
       {
         time: "11h50",
         title: "Pouso em Charles de Gaulle",
-        text: "Imigração, malas e trajeto até o hotel. O metrô mais próximo é Corentin Cariou (linha 7).",
+        text: "Imigração, malas e trajeto até Saint-Denis, que fica no caminho entre o aeroporto e o centro de Paris.",
         bullets: [
-          "RER B até Gare du Nord e metrô, ou táxi com tarifa fixa até a margem direita.",
-          "Check-in, banho e descanso até umas 16h.",
+          "RER B ou táxi (uns 25 a 30 minutos, sem trânsito).",
+          "O check-in no Airbnb é só a partir das 16h: almoço sem pressa por perto antes de entrar.",
         ],
         links: [
-          { kind: "maps", label: "Rota até o hotel", href: directions("Aéroport Paris-Charles de Gaulle", PARIS_HOTEL) },
+          { kind: "maps", label: "Rota até a hospedagem", href: directions("Aéroport Paris-Charles de Gaulle", PARIS_HOTEL) },
           { kind: "site", label: "RATP", href: "https://www.ratp.fr/" },
         ],
       },
       {
-        time: "16h30",
+        time: "16h",
+        title: "Check-in em Saint-Denis",
+        text: "Appartement paisible à deux pas de Paris, 11 Rue Lorget. Banho rápido e casaco antes de sair.",
+        links: [{ kind: "maps", href: maps(PARIS_HOTEL) }],
+      },
+      {
+        time: "17h15",
         title: "Trocadéro e Torre Eiffel",
         text: "A melhor vista da torre é do Trocadéro. Depois, descer caminhando até o Champ de Mars e esperar acender.",
         note: "Não precisa subir hoje: a prioridade é a foto e a torre iluminada.",
@@ -396,7 +447,7 @@ export const days: Day[] = [
         ],
       },
       {
-        time: "18h",
+        time: "19h",
         title: "Mercado de Natal das Tuileries",
         text: "Barraquinhas, vin chaud, comidinhas típicas e decoração. Jantar por lá mesmo.",
         note: "Confirmar a programação oficial para 19/12.",
@@ -417,7 +468,7 @@ export const days: Day[] = [
       {
         time: "7h",
         title: "Café e saída cedo",
-        text: "RER A até Marne-la-Vallée–Chessy. Conte 1h a 1h30 de trajeto.",
+        text: "Troca para o RER A no centro e segue até Marne-la-Vallée–Chessy. Conte 1h15 a 1h30 de Saint-Denis.",
         links: [
           { kind: "maps", label: "Rota até a Disney", href: directions(PARIS_HOTEL, "Marne-la-Vallée Chessy") },
         ],
@@ -520,7 +571,7 @@ export const days: Day[] = [
       {
         time: "7h30",
         title: "Trem até Versailles Château–Rive Gauche",
-        text: "RER C e mais 10 a 15 minutos a pé até a entrada.",
+        text: "Troca para o RER C no centro e mais 10 a 15 minutos a pé até a entrada. Conte 1h a 1h15 de Saint-Denis.",
         links: [
           { kind: "maps", label: "Rota até Versalhes", href: directions(PARIS_HOTEL, "Château de Versailles") },
         ],
@@ -545,7 +596,7 @@ export const days: Day[] = [
       {
         time: "16h30",
         title: "Volta a Paris",
-        text: "Jantar perto do hotel e descanso.",
+        text: "Jantar perto da hospedagem e descanso.",
       },
     ],
   },
@@ -597,7 +648,7 @@ export const days: Day[] = [
       {
         time: "20h",
         title: "The Bowler",
-        text: "Uma última bebida e volta cedo: amanhã a saída é às 5h.",
+        text: "Uma última bebida e volta cedo: amanhã a saída é às 5h45.",
         links: [{ kind: "maps", href: maps("The Bowler pub, 13 Rue d'Artois, 75008 Paris") }],
       },
     ],
@@ -613,18 +664,22 @@ export const days: Day[] = [
     goal: "Mercados e lugares históricos antes de tudo fechar cedo na véspera.",
     stops: [
       {
-        time: "5h",
-        title: "Saída do hotel em Paris",
-        text: "Táxi até a Gare du Nord. Controle de passaporte britânico e embarque.",
+        time: "5h45",
+        title: "Saída de Saint-Denis",
+        text: "Táxi até a Gare du Nord (uns 15 a 20 minutos). Estar no embarque do Eurostar às 6h32: os portões fecham às 7h02. Controle de passaporte britânico ainda em Paris.",
         links: [
           { kind: "maps", label: "Gare du Nord", href: maps("Gare du Nord Eurostar, Paris") },
           { kind: "site", label: "Eurostar", href: "https://www.eurostar.com/" },
         ],
       },
       {
-        time: "7h30",
-        title: "Eurostar Paris → Londres",
-        text: "Chegada em St Pancras por volta das 9h (horário de Londres, 1h a menos).",
+        time: "7h32",
+        title: "Eurostar 9009 Paris → Londres",
+        text: "Chegada em St Pancras às 9h (horário de Londres, 1h a menos).",
+        bullets: [
+          "Mylena e Gustavo: vagão 13, assentos 33 e 34.",
+          "Paloma: vagão 12, assento 71 (reserva separada).",
+        ],
       },
       {
         time: "10h30",
@@ -671,8 +726,9 @@ export const days: Day[] = [
       },
       {
         time: "18h30",
-        title: "London Eye iluminada e volta",
-        text: "Vista de fora e retorno para Cricklewood.",
+        title: "London Eye iluminada e check-in",
+        text: "Vista de fora e retorno para Cricklewood. Check-in no The Windmill Hotel até as 22h.",
+        note: "A recepção funciona das 10h às 17h: avise o hotel antes que vocês chegam à noite.",
         links: [
           { kind: "site", href: "https://www.londoneye.com/" },
           { kind: "maps", label: "Rota até a hospedagem", href: directions("London Eye", LONDON_HOTEL) },
@@ -735,25 +791,20 @@ export const days: Day[] = [
     date: "26/12",
     dayNumber: 26,
     weekday: "Sábado",
-    cities: ["london"],
-    title: "Notting Hill e Covent Garden",
-    goal: "Casas coloridas de dia, mercados de Natal à tarde, Winter Wonderland à noite.",
+    cities: ["london", "lisbon"],
+    title: "Covent Garden e voo para Lisboa",
+    goal: "Check-out cedo, malas guardadas perto do trem do aeroporto e o centro de Londres até o fim da tarde.",
     stops: [
       {
         time: "9h30",
-        title: "Notting Hill",
-        text: "As casas coloridas e a região de Lancaster Road.",
-        links: [{ kind: "maps", href: maps("Lancaster Road, Notting Hill, London") }],
+        title: "Check-out e malas",
+        text: "Saída do The Windmill até as 11h. Malas no guarda-volumes perto da Liverpool Street, de onde sai o Stansted Express.",
+        links: [
+          { kind: "maps", label: "Rota até Liverpool Street", href: directions(LONDON_HOTEL, "London Liverpool Street Station") },
+        ],
       },
       {
-        time: "11h",
-        title: "Portobello Road",
-        text: "Antiguidades e vintage. É Boxing Day: nem tudo estará aberto.",
-        links: [{ kind: "maps", href: maps("Portobello Road Market, London") }],
-      },
-      { time: "12h", title: "Almoço em Notting Hill" },
-      {
-        time: "13h",
+        time: "11h30",
         title: "Covent Garden",
         text: "Mercado coberto, árvore de Natal e uma pausa para café ou sobremesa.",
         links: [
@@ -761,57 +812,65 @@ export const days: Day[] = [
           { kind: "maps", href: maps("Covent Garden Market, London") },
         ],
       },
+      { time: "12h30", title: "Almoço em Covent Garden" },
       {
-        time: "14h30",
+        time: "13h30",
         title: "Leicester Square Christmas Market",
         text: "Feira menor, ótima para lembranças.",
         links: [{ kind: "maps", href: maps("Leicester Square, London") }],
       },
       {
-        time: "15h30",
+        time: "14h30",
         title: "Trafalgar Square",
         text: "Se não deu no dia 25. Senão, um café pelo centro.",
         links: [{ kind: "maps", href: maps("Trafalgar Square, London") }],
       },
       {
-        time: "Noite",
-        title: "Hyde Park Winter Wonderland",
-        text: "Roda-gigante, patinação, brinquedos e feira. Ingresso com horário.",
-        optional: true,
+        time: "16h",
+        title: "Malas e Stansted Express",
+        text: "Retirar as malas e pegar o trem na Liverpool Street. São uns 50 minutos até Stansted.",
+        note: "Boxing Day tem horário reduzido. Confira os trens do dia e chegue a Stansted até as 18h.",
         links: [
-          { kind: "tickets", href: "https://hydeparkwinterwonderland.com/" },
-          { kind: "maps", href: maps("Hyde Park Winter Wonderland, London") },
+          { kind: "site", label: "Stansted Express", href: "https://www.stanstedexpress.com/" },
+          { kind: "maps", href: maps("London Stansted Airport") },
+        ],
+      },
+      {
+        time: "18h",
+        title: "Balcão da Ryanair",
+        text: "Passaporte brasileiro precisa da conferência de documentos no balcão antes da segurança, mesmo com o check-in online feito.",
+      },
+      {
+        time: "20h55",
+        title: "Voo FR 1080 Stansted → Lisboa",
+        text: "2h50 de voo, mesmo fuso horário. Pouso às 23h45.",
+      },
+      {
+        time: "23h45",
+        title: "Chegada e O Elétrico Guesthouse",
+        text: "Táxi ou aplicativo até a Rua dos Anjos (uns 15 minutos). A guesthouse manda o código de acesso por e-mail antes da chegada.",
+        links: [
+          { kind: "maps", label: "Rota até a hospedagem", href: directions("Aeroporto Humberto Delgado, Lisboa", LISBON_HOTEL_1, "driving") },
         ],
       },
     ],
-    tip: "O voo para Lisboa é às 7h: malas prontas antes de sair à noite.",
+    tip: "Notting Hill saiu do roteiro para caber o voo. Se o Stansted Express estiver com poucos horários, saia mais cedo da Trafalgar Square.",
   },
   {
     id: "2026-12-27",
     date: "27/12",
     dayNumber: 27,
     weekday: "Domingo",
-    cities: ["london", "lisbon"],
-    title: "Voo para Lisboa e a Baixa iluminada",
-    goal: "Chegar, largar as malas e conhecer o coração da cidade com calma depois da madrugada.",
+    cities: ["lisbon"],
+    title: "A Baixa iluminada",
+    goal: "Primeiro dia em Lisboa com calma, depois da chegada à meia-noite.",
     stops: [
       {
-        time: "4h",
-        title: "Táxi até o aeroporto de Londres",
-        text: "Para um voo às 7h, chegue ao aeroporto até as 5h.",
-        note: "Confirmar qual aeroporto (Heathrow, Gatwick, Luton ou Stansted) e reservar o táxi na véspera.",
-      },
-      {
-        time: "7h",
-        title: "Voo Londres → Lisboa",
-        text: "Cerca de 2h40 de voo. Mesmo fuso horário, sem mexer no relógio.",
-      },
-      {
-        time: "10h",
-        title: "Metrô linha vermelha até Saldanha",
-        text: "Do aeroporto até Saldanha são uns 20 minutos, sem baldeação. A hospedagem fica a 5 minutos a pé.",
+        time: "10h30",
+        title: "Manhã sem pressa nos Anjos",
+        text: "Café e pastel de nata pelo bairro. Do Intendente até o Rossio são uns 15 minutos a pé, ladeira abaixo.",
         links: [
-          { kind: "maps", label: "Rota até a hospedagem", href: directions("Aeroporto Humberto Delgado, Lisboa", LISBON_HOTEL) },
+          { kind: "maps", label: "Rota até o Rossio", href: directions(LISBON_HOTEL_1, "Praça do Rossio, Lisboa") },
           { kind: "site", label: "Metro de Lisboa", href: "https://www.metrolisboa.pt/" },
         ],
       },
@@ -845,13 +904,13 @@ export const days: Day[] = [
       {
         time: "19h",
         title: "Wonderland Lisboa",
-        text: "A feira de Natal da cidade, no Parque Eduardo VII, a 15 minutos a pé da hospedagem. Roda-gigante, pista de gelo e barraquinhas.",
+        text: "A feira de Natal da cidade, no Parque Eduardo VII. Roda-gigante, pista de gelo e barraquinhas.",
         optional: true,
         note: "Confirmar se ainda funciona em 27/12.",
         links: [{ kind: "maps", href: maps("Wonderland Lisboa, Parque Eduardo VII") }],
       },
     ],
-    tip: "Dia que começou às 4h da manhã. Se o corpo pedir, troque a Wonderland por uma soneca e um jantar perto de Saldanha.",
+    tip: "Amanhã o passeio sai às 7h e é dia de trocar de hospedagem: deixe as malas fechadas antes de dormir.",
   },
   {
     id: "2026-12-28",
@@ -860,14 +919,15 @@ export const days: Day[] = [
     weekday: "Segunda-feira",
     cities: ["lisbon"],
     title: "Fátima, Batalha, Nazaré e Óbidos",
-    goal: "Bate e volta de 10 horas com a Vision Tours: o santuário, o mosteiro, as ondas gigantes e a vila medieval.",
+    goal: "Bate e volta de 10 horas com a Vision Tours: o santuário, o mosteiro, as ondas gigantes e a vila medieval. À noite, troca de hospedagem.",
     stops: [
       {
-        time: "7h",
-        title: "Saída da hospedagem",
-        text: "Metrô de Saldanha até Restauradores, com troca da linha amarela para a azul no Marquês de Pombal (uns 15 minutos). De táxi são uns 10 minutos.",
+        time: "6h45",
+        title: "Check-out da O Elétrico",
+        text: "Malas fechadas e guardadas na guesthouse até a volta do passeio. Até a Praça dos Restauradores são uns 20 minutos a pé, ou 5 de táxi.",
+        note: "A recepção só abre das 9h às 15h: combine antes como deixar e retirar as malas.",
         links: [
-          { kind: "maps", label: "Rota até o ponto de encontro", href: directions(LISBON_HOTEL, "Praça dos Restauradores 24, 1250-096 Lisboa") },
+          { kind: "maps", label: "Rota até o ponto de encontro", href: directions(LISBON_HOTEL_1, "Praça dos Restauradores 24, 1250-096 Lisboa") },
         ],
       },
       {
@@ -920,7 +980,17 @@ export const days: Day[] = [
       {
         time: "≈ 18h",
         title: "Volta à Praça dos Restauradores",
-        text: "Jantar pela Baixa e volta de metrô. Se ainda houver pique, suba a Avenida da Liberdade iluminada.",
+        text: "Buscar as malas na O Elétrico e seguir de táxi até o apartamento em Benfica (uns 20 minutos).",
+        links: [
+          { kind: "maps", label: "Rota até Benfica", href: directions(LISBON_HOTEL_1, LISBON_HOTEL_2, "driving") },
+        ],
+      },
+      {
+        time: "≈ 19h30",
+        title: "Check-in na Ola Lisbon Benfica",
+        text: "Apartamento ao lado do Estádio da Luz, com cozinha e máquina de lavar. Jantar por perto.",
+        note: "Avisar a Ola Lisbon do horário de chegada com antecedência.",
+        links: [{ kind: "maps", href: maps(LISBON_HOTEL_2) }],
       },
     ],
     tip: "A ordem das paradas pode mudar conforme o guia. Leve casaco, guarda-chuva e alguns euros para ingressos e almoço.",
@@ -990,7 +1060,7 @@ export const days: Day[] = [
         ],
       },
     ],
-    tip: "Elétrico 15E da Praça da Figueira até Belém. Vá cedo: depois das 11h os Jerónimos lotam.",
+    tip: "Metrô (linha azul) de Colégio Militar/Luz até a Baixa-Chiado e elétrico 15E da Praça da Figueira até Belém. Vá cedo: depois das 11h os Jerónimos lotam.",
   },
   {
     id: "2026-12-30",
@@ -1004,7 +1074,7 @@ export const days: Day[] = [
       {
         time: "8h30",
         title: "Elétrico 28",
-        text: "Embarque cedo no Martim Moniz, antes da fila, e desça perto do castelo.",
+        text: "Linha azul até Restauradores e 10 minutos a pé até o Martim Moniz. Embarque cedo, antes da fila, e desça perto do castelo.",
         links: [
           { kind: "site", label: "Carris", href: "https://www.carris.pt/" },
           { kind: "maps", href: maps("Martim Moniz elétrico 28, Lisboa") },
@@ -1073,9 +1143,9 @@ export const days: Day[] = [
       {
         time: "3h15",
         title: "Táxi para o aeroporto",
-        text: "Saldanha fica a uns 15 minutos do aeroporto. O metrô ainda está fechado.",
+        text: "De Benfica até o aeroporto são uns 15 a 20 minutos. O metrô ainda está fechado.",
         links: [
-          { kind: "maps", label: "Rota até o aeroporto", href: directions(LISBON_HOTEL, "Aeroporto Humberto Delgado, Lisboa", "driving") },
+          { kind: "maps", label: "Rota até o aeroporto", href: directions(LISBON_HOTEL_2, "Aeroporto Humberto Delgado, Lisboa", "driving") },
         ],
       },
       {

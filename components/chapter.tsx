@@ -34,17 +34,25 @@ export function Chapter({ city }: { city: City }) {
           <p className={`mt-3 font-display text-xl sm:text-2xl ${taglineColor[city.id]}`}>{city.tagline}</p>
           <p className="mt-5 max-w-2xl leading-relaxed text-white/85 sm:text-lg">{city.intro}</p>
 
-          <div className="mt-8 flex flex-col gap-4 border-t border-white/20 pt-6 md:flex-row md:items-center md:justify-between">
+          {city.stays.map((stay) => (
+          <div
+            key={stay.address}
+            className="mt-8 flex flex-col gap-4 border-t border-white/20 pt-6 md:flex-row md:items-center md:justify-between [&+&]:mt-0"
+          >
             <div className="flex items-start gap-3">
               <PinIcon className="mt-0.5 size-5 shrink-0 text-white/70" />
-              <p className="leading-snug">
-                <span className="block text-sm text-white/70">Hospedagem</span>
-                {city.address}
-              </p>
+              <div className="leading-snug">
+                <p className="text-sm text-white/70">Hospedagem · {stay.name}</p>
+                <p className="mt-0.5">{stay.address}</p>
+                <p className="mt-1 flex flex-wrap gap-x-3 text-sm text-white/70 tabular-nums">
+                  <span>Entrada {stay.checkIn}</span>
+                  <span>Saída {stay.checkOut}</span>
+                </p>
+              </div>
             </div>
             <div className="grid shrink-0 grid-cols-2 gap-2 sm:flex">
               <a
-                href={maps(city.address)}
+                href={maps(stay.address)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full bg-white px-4 text-sm font-semibold text-(--accent) transition-colors duration-150 hover:bg-white/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
@@ -54,11 +62,12 @@ export function Chapter({ city }: { city: City }) {
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
               <CopyButton
-                text={city.address}
+                text={stay.address}
                 className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-white/45 px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               />
             </div>
           </div>
+          ))}
         </div>
       </div>
 
