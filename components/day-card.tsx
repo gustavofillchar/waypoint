@@ -1,5 +1,5 @@
 import type { CityId, Day } from "@/lib/trip";
-import { AlertIcon, PlaneIcon } from "./icons";
+import { AlertIcon, PlaneIcon, TrainIcon } from "./icons";
 import { LinkChip } from "./link-chip";
 
 const placeName: Record<CityId, string> = {
@@ -95,6 +95,34 @@ export function DayCard({ day, chapterCity }: { day: Day; chapterCity: CityId })
             );
           })}
         </ol>
+
+        {day.wayBack && (
+          <section
+            aria-label="Volta para a hospedagem"
+            className="mb-4 rounded-xl border border-line bg-white px-4 py-3.5 sm:ml-[calc(5.5rem+1rem)]"
+          >
+            <h4 className="flex items-center gap-2 text-sm font-semibold text-(--accent)">
+              <TrainIcon className="size-4" />
+              Volta para a hospedagem
+            </h4>
+            <p className="mt-1.5 max-w-2xl leading-relaxed text-ink">{day.wayBack.route}</p>
+            {day.wayBack.tips && (
+              <ul className="mt-2 max-w-2xl space-y-1 text-sm text-ink/75">
+                {day.wayBack.tips.map((t) => (
+                  <li key={t} className="flex gap-2.5 leading-relaxed">
+                    <span aria-hidden className="mt-[0.55rem] size-1 shrink-0 rounded-full bg-(--accent)/60" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {day.wayBack.link && (
+              <div className="mt-3">
+                <LinkChip link={day.wayBack.link} />
+              </div>
+            )}
+          </section>
+        )}
 
         {day.tip && (
           <p className="rounded-xl bg-(--accent-soft) px-4 py-3 leading-relaxed text-ink sm:ml-[calc(5.5rem+1rem)]">
