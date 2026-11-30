@@ -107,13 +107,10 @@ body {
 }
 .band-lisbon {
   background-color: var(--color-lisbon);
+  /* Faint azulejo grid: kept very light so text on top stays easy to read. */
   background-image:
-    radial-gradient(circle at 50% 50%, #0000 9px, #ffffff1a 10px 12px, #0000 13px),
-    conic-gradient(from 45deg at 50% 50%, #ffffff0f 0 25%, #0000 0 50%, #ffffff0f 0 75%, #0000 0),
-    radial-gradient(circle at 0 0, #ffffff14 7px, #0000 8px),
-    radial-gradient(circle at 100% 0, #ffffff14 7px, #0000 8px),
-    radial-gradient(circle at 0 100%, #ffffff14 7px, #0000 8px),
-    radial-gradient(circle at 100% 100%, #ffffff14 7px, #0000 8px);
+    radial-gradient(circle at 50% 50%, #0000 9px, #ffffff0a 10px 11px, #0000 12px),
+    conic-gradient(from 45deg at 50% 50%, #ffffff06 0 25%, #0000 0 50%, #ffffff06 0 75%, #0000 0);
   background-size: 52px 52px;
 }
 

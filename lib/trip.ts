@@ -104,7 +104,7 @@ export const trip = {
 const PARIS_HOTEL = "11 Rue Lorget, 93200 Saint-Denis, França";
 const LONDON_HOTEL = "57 Cricklewood Broadway, London NW2 3JX, Reino Unido";
 const LISBON_HOTEL_1 = "Rua dos Anjos 12, 1150-037 Lisboa, Portugal";
-const LISBON_HOTEL_2 = "Rua Natércia Freire 2, 1500-910 Lisboa, Portugal";
+const LISBON_HOTEL_2 = "Rua de Ponta Delgada 58, 1000-243 Lisboa, Portugal";
 
 export const cities: City[] = [
   {
@@ -145,7 +145,7 @@ export const cities: City[] = [
         title: "Ingressos e atrações",
         items: [
           "Comprar ingressos da Disneyland Paris (Disneyland Park)",
-          "✅ Versalhes comprado: 3 Passports para 22/12, entrada no palácio às 9h",
+          "Versalhes pago: 3 ingressos Passeport para 22/12 às 9h (entrada A). Deixar os 3 QR codes salvos no celular",
           "Ver se precisa de ingresso antecipado para o Arco do Triunfo",
           "Conferir regras de entrada e reservas da Notre-Dame",
           "Confirmar os horários da Capela da Medalha Milagrosa para 21/12",
@@ -302,10 +302,10 @@ export const cities: City[] = [
         checkOut: "Seg, 28/12 · até 11h",
       },
       {
-        name: "Ola Lisbon Benfica · Apartamento",
-        address: "Rua Natércia Freire 2, 1A, São Domingos de Benfica, 1500-910 Lisboa, Portugal",
-        checkIn: "Seg, 28/12 · a partir das 15h",
-        checkOut: "Qui, 31/12 · até 12h",
+        name: "Guesthouse XANA · Apartamento de 1 quarto",
+        address: "Rua de Ponta Delgada 58, r/c Dto, Arroios, 1000-243 Lisboa, Portugal",
+        checkIn: "Seg, 28/12 · das 14h às 21h",
+        checkOut: "Qui, 31/12 · de madrugada, no transfer",
       },
     ],
     intro:
@@ -356,7 +356,7 @@ export const cities: City[] = [
           "Carregar o cartão Navegante (metrô e elétrico)",
           "Comprar o cartão Navegante no aeroporto na chegada (26/12): o metrô fecha à 1h",
           "Testar o trajeto até a Praça dos Restauradores na véspera do passeio",
-          "Transfer ao aeroporto reservado (Tour de Lisboa): busca em 31/12 entre 1h05 e 1h35",
+          "Transfer ao aeroporto reservado (Tour de Lisboa): busca em 31/12 entre 1h e 1h30, saindo da XANA",
         ],
       },
       {
@@ -364,8 +364,8 @@ export const cities: City[] = [
         items: [
           "O Elétrico: fazer o registro online e avisar a chegada perto da meia-noite (até 72h antes)",
           "O Elétrico: combinar a guarda das malas em 28/12 e como retirá-las depois das 18h",
-          "Ola Lisbon: avisar a chegada por volta das 19h30 de 28/12",
-          "Separar euros para a taxa municipal das duas hospedagens",
+          "Guesthouse XANA: avisar a chegada por volta das 19h de 28/12 (check-in só até as 21h) e combinar a entrega das chaves na saída de madrugada",
+          "Taxa municipal (€4 por pessoa por noite): na XANA já está no preço do Booking. Conferir se a da O Elétrico é paga lá",
         ],
       },
       {
@@ -381,7 +381,7 @@ export const cities: City[] = [
       "Segunda-feira é dia de folga em muitos museus de Lisboa (Jerónimos, Torre de Belém, Azulejo). Por isso o passeio a Fátima no dia 28 caiu bem.",
       "Lisboa é toda em ladeiras e pedra portuguesa: tênis com boa sola, principalmente com chuva.",
       "O metrô fecha à 1h e só abre às 6h30. Na madrugada de 31/12 o transfer já está reservado.",
-      "São duas hospedagens: a O Elétrico, perto do Intendente, até 28/12, e o apartamento ao lado do Estádio da Luz até o fim. A estação Colégio Militar/Luz (linha azul) fica a uns 8 minutos a pé.",
+      "São duas hospedagens, as duas em Arroios e na linha verde do metrô: a O Elétrico, ao lado da estação Intendente, até 28/12, e a Guesthouse XANA, a 5 minutos da estação Arroios, até o fim.",
     ],
     transit: [
       { mode: "Metrô", hours: "6h30 à 1h, todos os dias", note: "Inclusive fins de semana e feriados. Quem entra na estação até 1h tem garantia de chegar a qualquer estação da linha." },
@@ -390,7 +390,7 @@ export const cities: City[] = [
       { mode: "Ônibus da madrugada (Carris)", hours: "Meia-noite às 6h", note: "Rede da Madrugada: poucas linhas e intervalos longos. Confira no app Carris." },
     ],
     transitTips: [
-      "Para voltar a Benfica (28 a 30/12), entre no metrô até 1h. A estação Colégio Militar/Luz fica na linha azul, sem baldeação desde a Baixa-Chiado ou o Terreiro do Paço.",
+      "Para voltar à XANA (28 a 30/12), entre no metrô até 1h. A estação Arroios fica na linha verde, sem baldeação desde Cais do Sodré, Baixa-Chiado, Rossio e Martim Moniz.",
       "Chegada em 26/12: o pouso é às 23h45 e o metrô fecha à 1h. Se a imigração demorar, a volta é de aplicativo.",
       "Alguns acessos secundários de estação fecham às 21h30. Se a porta estiver fechada, procure a outra saída.",
     ],
@@ -441,7 +441,7 @@ export const legs: Leg[] = [
     to: { code: "GRU", place: "Volta ao Brasil", time: "via CDG" },
     carrier: "Air France",
     operator: "airfrance",
-    details: ["Conexão em Paris (CDG)", "Transfer busca entre 1h05 e 1h35", "Saída do Espaço Schengen é na conexão em Paris"],
+    details: ["Conexão em Paris (CDG)", "Transfer busca entre 1h e 1h30", "Saída do Espaço Schengen é na conexão em Paris"],
     cities: ["lisbon", "brazil"],
   },
 ];
@@ -727,7 +727,7 @@ export const days: Day[] = [
     title: "Palácio de Versalhes completo",
     goal: "Palácio, jardins, Grand e Petit Trianon e o Hameau de la Reine.",
     wayThere: {
-      route: "Saída às 7h30. Linha 13 até Invalides (uns 25 minutos) e troca para o RER C até Versailles Château – Rive Gauche, a última estação (uns 40 minutos). De lá, 10 minutos a pé até o palácio. Conte 1h15.",
+      route: "Saída às 7h15. Linha 13 até Invalides (uns 25 minutos) e troca para o RER C até Versailles Château – Rive Gauche, a última estação (uns 40 minutos). De lá, 10 minutos a pé até o palácio. Conte 1h15 e chegue por volta das 8h30.",
       tips: [
         "Na linha 13, sentido centro, a direção é Châtillon – Montrouge.",
         "No RER C, confira no painel se o trem vai para Versailles Château – Rive Gauche. Alguns trens da mesma plataforma seguem para Saint-Quentin-en-Yvelines.",
@@ -737,17 +737,22 @@ export const days: Day[] = [
     },
     stops: [
       {
-        time: "7h30",
+        time: "7h15",
         title: "Trem até Versailles Château–Rive Gauche",
-        text: "Linha 13 e RER C. O trajeto completo está em \"Saindo da hospedagem\".",
+        text: "Linha 13 e RER C. O trajeto completo está em \"Saindo da hospedagem\". A ideia é chegar na porta do palácio às 8h30, com folga para a fila da segurança.",
       },
       {
         time: "9h",
         title: "Palácio principal",
-        bullets: ["Apartamentos reais.", "Galeria dos Espelhos.", "Salões cerimoniais."],
-        note: "Ingressos comprados: 3 Passports (palácio, jardins e Trianon), entrada às 9h pela Entrada A – Pavillon Dufour, com 30 min de tolerância. QR codes no PDF do e-mail.",
+        text: "Ingressos já pagos: 3 Passeports (palácio, jardins e domínio do Trianon) para as 9h. Entrada pela porta A do Pavillon Dufour, no pátio de honra (siga as placas \"Entrance A\").",
+        bullets: [
+          "O horário vale por meia hora: entrar entre 9h e 9h30.",
+          "A entrada é pelo QR code de cada ingresso (estão no PDF do e-mail), um por pessoa. Ele é pedido em todos os controles: guarde até o fim da visita, porque vale também para o Trianon.",
+          "Não troca nem devolve. Atraso de mais de 1h pode ter a entrada recusada.",
+          "Dentro: apartamentos reais, Galeria dos Espelhos e salões cerimoniais.",
+        ],
         links: [
-          { kind: "tickets", href: "https://en.chateauversailles.fr/" },
+          { kind: "site", label: "Site do palácio", href: "https://en.chateauversailles.fr/" },
           { kind: "maps", href: maps("Château de Versailles") },
         ],
       },
@@ -1391,24 +1396,24 @@ export const days: Day[] = [
       {
         time: "≈ 18h",
         title: "Volta à Praça dos Restauradores",
-        text: "Buscar as malas na O Elétrico e seguir de metrô até o apartamento em Benfica.",
+        text: "Buscar as malas na O Elétrico e seguir de metrô até a Guesthouse XANA, também em Arroios.",
         links: [
-          { kind: "maps", label: "Rota até Benfica", href: directions(LISBON_HOTEL_1, LISBON_HOTEL_2) },
+          { kind: "maps", label: "Rota até a XANA", href: directions(LISBON_HOTEL_1, LISBON_HOTEL_2) },
         ],
       },
       {
-        time: "≈ 19h30",
-        title: "Check-in na Ola Lisbon Benfica",
-        text: "Apartamento ao lado do Estádio da Luz, com cozinha e máquina de lavar. Jantar por perto.",
-        note: "Avisar a Ola Lisbon do horário de chegada com antecedência.",
+        time: "≈ 19h",
+        title: "Check-in na Guesthouse XANA",
+        text: "Apartamento de 1 quarto com cozinha, máquina de lavar e sofá-cama, perto da Praça do Chile. Jantar por perto.",
+        note: "O check-in vai só até as 21h. Avisar a XANA do horário de chegada com antecedência.",
         links: [{ kind: "maps", href: maps(LISBON_HOTEL_2) }],
       },
     ],
     wayBack: {
-      route: "Da Praça dos Restauradores: 15 minutos a pé até a O Elétrico para pegar as malas. Depois, estação Intendente, linha verde até Baixa-Chiado e linha azul (direção Reboleira) até Colégio Militar/Luz. Uns 30 minutos de metrô e 8 minutos a pé até o apartamento.",
+      route: "Da Praça dos Restauradores: 15 minutos a pé até a O Elétrico para pegar as malas. Depois, estação Intendente (a 2 minutos) e linha verde (direção Telheiras) duas estações até Arroios. Dali são 5 minutos a pé até a XANA. Uns 20 minutos com as malas.",
       tips: [
-        "Use os elevadores da Baixa-Chiado: a baldeação tem escadas rolantes longas e é mais fácil com malas.",
-        "Fora do horário de pico (depois das 19h) o metrô fica mais vazio para as malas.",
+        "Sem baldeação: Intendente e Arroios estão na mesma linha verde.",
+        "Dá para ir a pé com as malas (uns 20 minutos subindo a Avenida Almirante Reis), mas o metrô poupa a ladeira.",
       ],
       link: { kind: "maps", label: "Rota de transporte", href: directions(LISBON_HOTEL_1, LISBON_HOTEL_2) },
     },
@@ -1423,7 +1428,7 @@ export const days: Day[] = [
     title: "Belém e o Tejo",
     goal: "A Lisboa dos descobrimentos e o pastel de nata original, terminando no Cais do Sodré.",
     wayThere: {
-      route: "Saída às 8h40. 8 minutos a pé até Colégio Militar/Luz, linha azul até Baixa-Chiado e linha verde uma estação até Cais do Sodré. Ali, trem da linha de Cascais até Belém (uns 7 minutos) e 10 minutos a pé até os Jerónimos. Conte 50 minutos.",
+      route: "Saída às 8h45. 5 minutos a pé até a estação Arroios e linha verde direto até Cais do Sodré, sem baldeação (uns 15 minutos). Ali, trem da linha de Cascais até Belém (uns 7 minutos) e 10 minutos a pé até os Jerónimos. Conte 45 minutos.",
       tips: [
         "Na linha de Cascais, confira no painel se o trem para em Belém: os rápidos pulam algumas estações. Os que vão até Oeiras param em todas.",
         "O cartão Navegante em modo Zapping vale no metrô e no trem.",
@@ -1489,7 +1494,7 @@ export const days: Day[] = [
       },
     ],
     wayBack: {
-      route: "Do Time Out Market: estação Cais do Sodré, linha verde até Baixa-Chiado e troca para a linha azul (direção Reboleira) até Colégio Militar/Luz. Uns 30 minutos, mais 8 a pé.",
+      route: "Do Time Out Market: estação Cais do Sodré, do outro lado da rua, e linha verde (direção Telheiras) direto até Arroios, sem baldeação. Uns 15 minutos, mais 5 a pé.",
       tips: [
         "Da LX Factory até o Cais do Sodré, o elétrico 15E ou o trem de Alcântara-Mar fazem o caminho em 10 minutos.",
       ],
@@ -1506,7 +1511,7 @@ export const days: Day[] = [
     title: "Alfama, castelo e réveillon antecipado",
     goal: "A Lisboa antiga de manhã e o último jantar da viagem ao som do fado.",
     wayThere: {
-      route: "Saída às 7h50. 8 minutos a pé até Colégio Militar/Luz, linha azul até Baixa-Chiado e linha verde (direção Telheiras) até Martim Moniz, 2 estações depois. O elétrico 28 sai da própria praça. Uns 35 minutos.",
+      route: "Saída às 8h05. 5 minutos a pé até a estação Arroios e linha verde (direção Cais do Sodré) três estações até Martim Moniz. O elétrico 28 sai da própria praça. Uns 15 minutos.",
       tips: [
         "Pegue o elétrico 28 no ponto final do Martim Moniz: é o único jeito de ir sentado.",
         "O elétrico aceita o cartão Navegante. Pagar a bordo sai bem mais caro.",
@@ -1565,7 +1570,7 @@ export const days: Day[] = [
         time: "20h",
         title: "Jantar com fado em Alfama",
         text: "O brinde de fim de ano da viagem, com bacalhau e vinho verde.",
-        note: "Reservar. Voltar até 22h30: o transfer para o aeroporto passa a partir de 1h05.",
+        note: "Reservar. Voltar até 22h30: o transfer para o aeroporto passa a partir de 1h.",
         links: [
           { kind: "site", label: "Clube de Fado", href: "https://www.clube-de-fado.com/" },
           { kind: "maps", href: maps("Clube de Fado, Alfama, Lisboa") },
@@ -1573,7 +1578,7 @@ export const days: Day[] = [
       },
     ],
     wayBack: {
-      route: "Do jantar com fado: 10 minutos a pé descendo até a estação Terreiro do Paço e linha azul direto até Colégio Militar/Luz, sem baldeação. Uns 25 minutos, mais 8 a pé.",
+      route: "Do jantar com fado: 10 minutos a pé descendo até a estação Terreiro do Paço, linha azul uma estação até Baixa-Chiado e troca para a linha verde (direção Telheiras) até Arroios. Uns 20 minutos, mais 5 a pé.",
       tips: [
         "Saindo às 22h30 sobra tempo: o metrô funciona até a 1h.",
         "Alfama à noite tem ladeiras escuras e pedra escorregadia. Desça pela Rua de São João da Praça, que é mais larga.",
@@ -1591,15 +1596,15 @@ export const days: Day[] = [
     title: "Volta para casa, a tempo da virada",
     goal: "Madrugada em Lisboa, conexão em Paris e o réveillon no Brasil.",
     wayThere: {
-      route: "Transfer privativo reservado: o motorista busca na porta do prédio entre 1h05 e 1h35.",
+      route: "Transfer privativo reservado: o motorista busca na porta da Guesthouse XANA entre 1h e 1h30.",
     },
     stops: [
       {
-        time: "1h05",
+        time: "1h",
         title: "Transfer privativo até o aeroporto",
-        text: "Carro da Tour de Lisboa, porta a porta, para os três e até 3 malas. O motorista chega entre 1h05 e 1h35 e espera no máximo 15 minutos.",
+        text: "Carro da Tour de Lisboa, porta a porta, para os três e até 3 malas. O motorista chega entre 1h e 1h30 e espera no máximo 15 minutos.",
         bullets: [
-          "Estar na porta do prédio às 1h: o apartamento não tem recepção.",
+          "Estar na porta do prédio às 0h45, já com as chaves entregues como combinado com a XANA.",
           "A empresa pode ligar ou mandar e-mail antes para combinar o encontro.",
         ],
         note: "Cancelamento grátis só até 29/12. Emergência: +351 910 910 122.",

@@ -6,7 +6,7 @@ import { ChevronIcon } from "@/components/icons";
 import { Hero } from "@/components/hero";
 import { LinkChip } from "@/components/link-chip";
 import { Tickets } from "@/components/tickets";
-import { checklistSections, cities, dayById, legs, usefulLinks } from "@/lib/trip";
+import { checklistSections, cities, dayById, legs, trip, usefulLinks } from "@/lib/trip";
 
 const weekdayShort = (weekday: string) => weekday.slice(0, 3).toLowerCase();
 
@@ -100,10 +100,10 @@ export default function Home() {
         ))}
       </main>
 
-      <footer className="relative overflow-hidden bg-night text-white">
-        <div aria-hidden className="snow" />
-        <div className="relative mx-auto max-w-6xl px-5 py-16 text-center sm:px-6 sm:py-20">
-          <p className="font-display text-5xl leading-none text-gold sm:text-7xl">Feliz 2027</p>
+      <footer className="bg-night text-white">
+        <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="font-display text-xl">{trip.title}</p>
+          <p className="text-sm text-white/60">Paris · Londres · Lisboa · {trip.period}</p>
         </div>
       </footer>
     </>
