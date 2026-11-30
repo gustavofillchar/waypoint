@@ -145,7 +145,7 @@ export const cities: City[] = [
         title: "Ingressos e atrações",
         items: [
           "Comprar ingressos da Disneyland Paris (Disneyland Park)",
-          "Reservar Versalhes: palácio + domínio do Trianon",
+          "✅ Versalhes comprado: 3 Passports para 22/12, entrada no palácio às 9h",
           "Ver se precisa de ingresso antecipado para o Arco do Triunfo",
           "Conferir regras de entrada e reservas da Notre-Dame",
           "Confirmar os horários da Capela da Medalha Milagrosa para 21/12",
@@ -745,6 +745,7 @@ export const days: Day[] = [
         time: "9h",
         title: "Palácio principal",
         bullets: ["Apartamentos reais.", "Galeria dos Espelhos.", "Salões cerimoniais."],
+        note: "Ingressos comprados: 3 Passports (palácio, jardins e Trianon), entrada às 9h pela Entrada A – Pavillon Dufour, com 30 min de tolerância. QR codes no PDF do e-mail.",
         links: [
           { kind: "tickets", href: "https://en.chateauversailles.fr/" },
           { kind: "maps", href: maps("Château de Versailles") },
